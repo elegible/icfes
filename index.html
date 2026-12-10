@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagnóstico Saber 11</title>
 <meta name="claude:search" content="Diagnóstico interactivo de 50 preguntas tipo Saber 11 (Icfes) en lectura crítica, matemáticas, sociales y ciudadanas, ciencias naturales e inglés. El estudiante responde una pregunta a la vez sobre una hoja de respuestas con burbujas y al final ve su puntaje estimado por área, nivel de desempeño, plan de estudio hasta el examen y la explicación de cada respuesta. Parecido a un simulacro o prueba diagnóstica preicfes.">
+<meta name="description" content="Diagnóstico gratis tipo Icfes Saber 11: 50 preguntas, puntaje estimado por área y plan de estudio hasta el examen.">
+<meta property="og:title" content="Diagnóstico Saber 11 gratis · Elegible">
+<meta property="og:description" content="50 preguntas tipo Icfes. Descubre en qué área estás perdiendo puntos y recibe tu plan de estudio.">
+<meta property="og:url" content="https://elegible.github.io/icfes/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +47,11 @@ button,input{font:inherit}
 .areas b{display:block;font-size:15px}
 .field{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .field input{min-height:46px;font-size:16px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.cal{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:4px 0 6px}
+.cal label{display:inline-flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}
+.cal input{accent-color:var(--blue);width:18px;height:18px}
+.cta{background:var(--blue2);border-radius:12px;padding:16px 18px;margin-top:16px}
+.cta p{margin:0 0 10px}
 .count{display:inline-block;background:var(--pen);color:#141a24;font-weight:700;border-radius:8px;padding:2px 10px}
 @media(max-width:600px){.intro .top{grid-template-columns:1fr}}
 </style>
@@ -50,8 +60,8 @@ button,input{font:inherit}
   <div class="top">
     <div>
       <h1>Diagnóstico Saber 11</h1>
-      <p>50 preguntas tipo Icfes, 10 por cada prueba. Al terminar verás tu puntaje estimado por área, en qué estás fuerte, qué reforzar y un plan semana a semana hasta el examen.</p>
-      <p class="sm">Examen calendario B: <b>domingo 18 de abril de 2027</b> · faltan <span class="count" id="dias">—</span></p>
+      <p>50 preguntas tipo Icfes de <b>nivel alto</b>, 10 por cada prueba. Al terminar verás tu puntaje estimado por área, en qué estás fuerte, qué reforzar y un plan semana a semana hasta el examen.</p>
+      <p class="sm">Examen calendario <span id="calL">A</span>: <b id="exd">domingo 22 de agosto de 2027</b> · faltan <span class="count" id="dias">—</span></p>
     </div>
     <div class="sheet" id="sheet" aria-hidden="true"></div>
   </div>
@@ -64,9 +74,14 @@ button,input{font:inherit}
   </div>
   <div class="card">
     <h3>Antes de empezar</h3>
-    <p class="sm mut">Hazlo sin calculadora ni celular, como en el examen real. Calcula unos 60 minutos. Si no sabes una respuesta, márcala igual: en el Saber 11 no se resta por errar. Tu avance se guarda en este navegador.</p>
+    <p class="sm mut">Hazlo sin calculadora ni celular, como en el examen real. Calcula unos 90 minutos. Si no sabes una respuesta, márcala igual: en el Saber 11 no se resta por errar. Tu avance se guarda en este navegador.</p>
+    <div class="cal" role="radiogroup" aria-label="Calendario de tu colegio">
+      <span class="sm">¿Tu colegio es calendario A o B?</span>
+      <label><input type="radio" name="cal" value="A" checked> Calendario A <span class="mut sm">(examen en agosto)</span></label>
+      <label><input type="radio" name="cal" value="B"> Calendario B <span class="mut sm">(examen en abril)</span></label>
+    </div>
     <div class="field">
-      <input id="nombre" placeholder="Tu nombre" value="Juan José" aria-label="Nombre del estudiante">
+      <input id="nombre" placeholder="Tu nombre" aria-label="Nombre del estudiante" autocomplete="given-name">
       <button class="btn" id="start">Empezar</button>
       <button class="btn ghost hide" id="resume">Continuar donde iba</button>
     </div>
@@ -132,13 +147,17 @@ section.res>*{margin-bottom:18px}
     </div>
     <div class="rows" id="rows"></div>
   </div>
-  <p class="sm mut">Estimación orientativa: el Icfes calcula los puntajes con un modelo estadístico propio sobre cientos de preguntas, así que este número sirve para ubicarse y medir avance, no para predecir el resultado exacto. El global usa la ponderación oficial (lectura, matemáticas, sociales y naturales pesan 3; inglés pesa 1).</p>
+  <p class="sm mut">Estimación orientativa: el Icfes calcula los puntajes con un modelo estadístico propio sobre cientos de preguntas, así que este número sirve para ubicarse y medir avance, no para predecir el resultado exacto. Este diagnóstico es más exigente que el promedio del examen real: si te va bien aquí, vas muy bien encaminado. El global usa la ponderación oficial (lectura, matemáticas, sociales y naturales pesan 3; inglés pesa 1).</p>
 
   <div class="card">
     <h2 id="verdict"></h2>
     <p id="vtext"></p>
+    <div class="cta">
+      <p><b>¿Quieres un plan personalizado con simulacros y seguimiento semanal?</b> Envíanos tu resultado y te contamos cómo te podemos ayudar a subir tu puntaje.</p>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Recibir mi plan por WhatsApp</a>
+    </div>
     <div class="acts">
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar resultado por WhatsApp</a>
+      <a class="btn ghost" id="share" href="#" target="_blank" rel="noopener">Compartir con mis papás</a>
       <button class="btn ghost" id="copy">Copiar resultado</button>
       <button class="btn ghost" id="again">Repetir diagnóstico</button>
     </div>
@@ -146,10 +165,10 @@ section.res>*{margin-bottom:18px}
   </div>
 
   <div class="card">
-    <h2>Plan de estudio hasta el 18 de abril</h2>
+    <h2 id="plh">Plan de estudio hasta el examen</h2>
     <p class="sm mut" id="plintro"></p>
     <table class="plan stack"><thead><tr><th>Etapa</th><th>Fechas</th><th>Qué hacer</th></tr></thead><tbody id="plan"></tbody></table>
-    <p class="sm mut">Fechas Icfes 2027 para calendario B: registro ordinario del 1 de diciembre de 2026 al 29 de enero de 2027 (normalmente lo hace el colegio), examen el 18 de abril y resultados el 11 de junio.</p>
+    <p class="sm mut" id="plnote"></p>
   </div>
 
   <div class="card">
@@ -164,78 +183,646 @@ section.res>*{margin-bottom:18px}
 {
 const AREAS={lc:'Lectura crítica',ma:'Matemáticas',sc:'Sociales y ciudadanas',cn:'Ciencias naturales',in:'Inglés'};
 const W={lc:3,ma:3,sc:3,cn:3,in:1};
-const T1=`En una ciudad se debate si convertir un parque del centro en parqueadero. Quienes apoyan la obra afirman que el comercio pierde clientes porque no hay dónde estacionar. Quienes se oponen responden que el parque es el único espacio verde del sector y que más parqueaderos atraen más carros, no más compradores. Un estudio de la cámara de comercio, citado por ambos bandos, indica que el 60 % de quienes compran en el centro llega a pie o en bus.`;
-const T2=`Durante la adolescencia el reloj biológico se retrasa: el cuerpo empieza a producir melatonina, la hormona del sueño, más tarde que en la niñez. Por eso muchos jóvenes no sienten sueño antes de la medianoche. Sin embargo, la jornada escolar suele comenzar muy temprano. El resultado es una deuda de sueño que afecta la memoria y la atención. Algunos colegios que retrasaron su hora de entrada reportaron mejores notas y menos ausencias.`;
-const T3=`Maria works at a hospital in Ibagué. She starts at 7 a.m. and finishes at 3 p.m. After work, she goes to the gym near her house. Maria likes her job because she can help people, although the hours are long and she sometimes works on Sundays.`;
 const Q=[
-{a:'lc',c:T1,q:'¿Cuál es la posición de quienes se oponen a la obra?',o:['El comercio del centro no necesita más clientes.','El parque tiene un valor ambiental y más parqueaderos no garantizan más compradores.','La cámara de comercio debe decidir el futuro del parque.','Los compradores deberían llegar en carro al centro.'],k:1,e:'Los opositores dan dos razones: el parque es el único espacio verde y más parqueaderos atraen carros, no compradores. Tema: identificar la tesis de un actor.'},
-{a:'lc',c:T1,q:'El dato del estudio de la cámara de comercio favorece principalmente a',o:['quienes apoyan la obra, porque prueba que faltan parqueaderos.','ninguno de los dos bandos, porque es un dato neutral.','quienes se oponen, porque muestra que la mayoría de compradores no llega en carro.','quienes apoyan la obra, porque la cámara representa al comercio.'],k:2,e:'Si el 60 % llega a pie o en bus, el parqueo no explica la mayoría de las compras. Que ambos lo citen no lo vuelve neutral. Tema: evaluar el uso de la evidencia.'},
-{a:'lc',c:T1,q:'¿Qué supone, sin decirlo, el argumento de quienes apoyan la obra?',o:['Que la falta de parqueo es la causa de que el comercio pierda clientes.','Que el parque está en mal estado.','Que los compradores prefieren el bus.','Que el estudio de la cámara es falso.'],k:0,e:'Afirman que se pierden clientes "porque no hay dónde estacionar": dan por hecho una relación de causa. Tema: supuestos implícitos.'},
-{a:'lc',c:T2,q:'¿Cuál es la idea principal del texto?',o:['La melatonina es una hormona que produce el cuerpo.','Los colegios deberían eliminar la jornada de la mañana.','El horario escolar temprano choca con el ritmo de sueño de los adolescentes y afecta su rendimiento.','Los jóvenes se acuestan tarde por usar el celular.'],k:2,e:'Todo el texto conecta el reloj biológico adolescente con la jornada temprana y sus efectos. La opción del celular no aparece en el texto. Tema: idea global.'},
-{a:'lc',c:T2,q:'En el texto, la expresión "Sin embargo" introduce',o:['una consecuencia de lo anterior.','un contraste entre el ritmo de sueño juvenil y el horario escolar.','un ejemplo de la producción de melatonina.','una conclusión final.'],k:1,e:'"Sin embargo" es un conector de oposición: los jóvenes tienen sueño tarde, pero deben madrugar. Tema: conectores.'},
-{a:'lc',c:T2,q:'¿Qué función cumple la última oración del texto?',o:['Presentar evidencia que respalda la relación entre sueño y rendimiento.','Contradecir la idea principal.','Definir el concepto de deuda de sueño.','Dar la opinión personal del autor.'],k:0,e:'Muestra un caso (colegios que cambiaron el horario) que apoya lo dicho antes. Tema: función de las partes de un texto.'},
-{a:'lc',q:'"Si dejamos que usen el celular en clase, después querrán usarlo en los exámenes, y al final nadie aprenderá nada." Este argumento es débil porque',o:['ataca a la persona y no a la idea.','supone, sin pruebas, que un paso llevará a una cadena de consecuencias extremas.','usa datos estadísticos falsos.','apela a la autoridad de un experto.'],k:1,e:'Es la falacia de la pendiente resbaladiza: encadena consecuencias cada vez peores sin mostrar que una lleve a la otra. Tema: falacias.'},
-{a:'lc',q:'¿Cuál de estos enunciados es una opinión y no un hecho?',o:['El Tolima limita con el departamento del Huila.','El Festival Folclórico Colombiano se celebra en Ibagué.','La música andina es la más bonita de Colombia.','El río Magdalena atraviesa varios departamentos.'],k:2,e:'"La más bonita" es un juicio de valor; los demás se pueden verificar. Tema: hecho vs. opinión.'},
-{a:'lc',q:'Una tabla muestra el tiempo diario en redes sociales de un curso: 0 a 1 h: 4 estudiantes; 1 a 3 h: 15; más de 3 h: 11. ¿Qué conclusión se apoya en la tabla?',o:['La mayoría de estudiantes usa redes más de 3 horas.','Las redes sociales bajan las notas del curso.','Más de la mitad del curso usa redes más de 1 hora al día.','Nadie en el curso deja de usar redes.'],k:2,e:'15 + 11 = 26 de 30 estudiantes superan 1 hora. La tabla no habla de notas y "0 a 1 h" puede incluir a quien no las usa. Tema: textos discontinuos.'},
-{a:'lc',q:'Un artículo sobre los beneficios de una bebida energizante fue escrito por el gerente de la empresa que la vende. Al leerlo críticamente, lo más importante es',o:['confiar en él porque el autor conoce el producto.','considerar que el autor tiene interés en que el producto se venda.','descartarlo porque toda publicidad es falsa.','fijarse solo en la extensión del texto.'],k:1,e:'Leer críticamente es preguntarse quién escribe y con qué interés; eso no obliga a descartarlo, sino a contrastarlo. Tema: intención y confiabilidad de fuentes.'},
-
-{a:'ma',q:'Un celular cuesta $800.000 y tiene un descuento del 15 %. ¿Cuánto se paga?',o:['$785.000','$680.000','$650.000','$120.000'],k:1,e:'15 % de 800.000 = 120.000; 800.000 − 120.000 = 680.000. Tema: porcentajes.'},
-{a:'ma',q:'Juan lleva notas de 3,5; 4,0 y 4,2. ¿Qué nota necesita en la cuarta para que su promedio sea exactamente 4,0?',o:['4,0','4,3','4,5','3,8'],k:1,e:'Para promediar 4,0 en 4 notas la suma debe ser 16. Ya tiene 11,7; le faltan 4,3. Tema: promedio.'},
-{a:'ma',q:'En una bolsa hay 3 balotas rojas, 5 azules y 2 verdes. Si se saca una al azar, ¿cuál es la probabilidad de que NO sea azul?',o:['1/5','3/10','1/2','5/8'],k:2,e:'No azules: 3 + 2 = 5 de 10 balotas, o sea 1/2. Tema: probabilidad.'},
-{a:'ma',q:'4 obreros pintan un colegio en 12 días. Trabajando al mismo ritmo, ¿cuántos días tardan 6 obreros?',o:['18 días','10 días','8 días','6 días'],k:2,e:'Más obreros, menos días: proporción inversa. 4 × 12 = 48 días-obrero; 48 ÷ 6 = 8. Tema: proporcionalidad inversa.'},
-{a:'ma',q:'Un taxi cobra $4.500 de banderazo más $1.200 por kilómetro. ¿Qué expresión da el costo C de un viaje de x kilómetros, y cuánto cuesta uno de 10 km?',o:['C = 4.500x + 1.200; $46.200','C = 1.200x + 4.500; $16.500','C = 5.700x; $57.000','C = 1.200x; $12.000'],k:1,e:'El banderazo es fijo y el kilómetro se multiplica: C = 1.200·10 + 4.500 = 16.500. Tema: función lineal.'},
-{a:'ma',q:'Un lote rectangular de 20 m por 15 m tiene una piscina circular de 3 m de radio. ¿Cuál es aproximadamente el área del lote sin la piscina? (usa π ≈ 3,14)',o:['291 m²','281,2 m²','271,7 m²','253,4 m²'],k:2,e:'Lote: 300 m². Piscina: 3,14 × 3² ≈ 28,26 m². 300 − 28,26 ≈ 271,7 m². Tema: áreas compuestas.'},
-{a:'ma',q:'Las ventas de una tienda fueron: enero 120, febrero 150, marzo 90 y abril 180 unidades. ¿Entre qué meses hubo el mayor aumento porcentual?',o:['Enero a febrero','Febrero a marzo','Marzo a abril','Enero a abril'],k:2,e:'Enero→febrero sube 25 %; marzo→abril pasa de 90 a 180, sube 100 %. Febrero→marzo es una caída. Tema: variación porcentual.'},
-{a:'ma',q:'Una escalera de 5 m está apoyada en una pared y su base queda a 3 m de la pared. ¿A qué altura toca la pared?',o:['2 m','4 m','8 m','√34 m'],k:1,e:'Teorema de Pitágoras: 5² = 3² + h², h² = 16, h = 4 m. Tema: Pitágoras.'},
-{a:'ma',q:'¿Cuál es la mediana de los datos 7, 3, 9, 4, 6, 8?',o:['6','6,5','6,2','7'],k:1,e:'Ordenados: 3, 4, 6, 7, 8, 9. Con 6 datos se promedian los dos centrales: (6 + 7) ÷ 2 = 6,5. Tema: medidas de tendencia central.'},
-{a:'ma',q:'Un estudiante afirma: "si duplico el lado de un cuadrado, su área también se duplica". Esta afirmación es',o:['correcta, porque el área es proporcional al lado.','incorrecta, porque el área se multiplica por 4.','correcta solo si el lado es mayor que 1.','incorrecta, porque el área se multiplica por 8.'],k:1,e:'Si el lado es L el área es L². Con lado 2L el área es 4L². Tema: argumentar y validar afirmaciones.'},
-
-{a:'sc',q:'A un estudiante le niegan la atención médica urgente que necesita y su vida está en riesgo. ¿Qué mecanismo es el más adecuado para proteger su derecho de forma inmediata?',o:['La acción popular','La acción de tutela','El derecho de petición','La revocatoria del mandato'],k:1,e:'La tutela protege derechos fundamentales (vida, salud en conexidad) y el juez debe decidir en máximo 10 días. Tema: mecanismos de protección de la Constitución de 1991.'},
-{a:'sc',q:'El Congreso aprueba una ley que un grupo de ciudadanos considera contraria a la Constitución. ¿Qué entidad decide si esa ley se ajusta a la Constitución?',o:['La Procuraduría General','El Consejo de Estado','La Corte Constitucional','La Registraduría'],k:2,e:'La Corte Constitucional es la guardiana de la Constitución y resuelve las demandas de inconstitucionalidad. Tema: ramas del poder y organismos.'},
-{a:'sc',q:'Los habitantes de un municipio están insatisfechos porque el alcalde no cumple su programa de gobierno. ¿Qué mecanismo de participación pueden usar?',o:['La consulta previa','La revocatoria del mandato','La acción de cumplimiento','El cabildo abierto para destituirlo'],k:1,e:'La revocatoria del mandato permite a los votantes retirar a alcaldes y gobernadores por incumplir su programa. Tema: participación ciudadana.'},
-{a:'sc',q:'Una empresa quiere explotar minerales en el territorio de una comunidad indígena. Según la ley colombiana, antes de iniciar debe',o:['pedir permiso solo al alcalde.','realizar una consulta previa con la comunidad.','pagar un impuesto adicional al departamento.','esperar una sentencia de la Corte Suprema.'],k:1,e:'La consulta previa es un derecho fundamental de los pueblos étnicos ante proyectos que los afecten. Tema: diversidad y derechos colectivos.'},
-{a:'sc',q:'En una vereda, los arroceros necesitan agua del río para sus cultivos y el acueducto del pueblo necesita la misma agua para el consumo humano. ¿Qué propuesta tiene en cuenta los intereses de ambos grupos?',o:['Dar toda el agua al acueducto porque el consumo humano es lo único importante.','Dar toda el agua a los arroceros porque generan empleo.','Acordar turnos y cantidades priorizando el consumo humano, con apoyo técnico para riego eficiente.','Dejar que cada grupo tome el agua que pueda.'],k:2,e:'Las preguntas de multiperspectivismo premian la opción que reconoce a todos los actores y busca acuerdos, sin desconocer que el consumo humano tiene prioridad legal. Tema: análisis de perspectivas.'},
-{a:'sc',q:'Si la demanda de arroz aumenta mucho y la cantidad producida se mantiene igual, lo más probable es que el precio',o:['baje.','suba.','no cambie.','lo fije la Registraduría.'],k:1,e:'Con más compradores y la misma oferta, el bien escasea y el precio tiende a subir. Tema: oferta y demanda.'},
-{a:'sc',q:'Entre 1958 y 1974 los partidos Liberal y Conservador se alternaron la presidencia y se repartieron los cargos públicos. Una consecuencia de este acuerdo fue',o:['la llegada al poder de muchos partidos nuevos.','la exclusión de otras fuerzas políticas, que alimentó el surgimiento de guerrillas.','la creación de la Constitución de 1991 de inmediato.','el fin de toda violencia política en el país.'],k:1,e:'El Frente Nacional redujo la violencia entre los dos partidos, pero cerró espacios a otros grupos; varios movimientos armados surgieron en esos años. Tema: historia de Colombia en el siglo XX.'},
-{a:'sc',q:'La deforestación en la Amazonía colombiana avanza para crear potreros. Además de la pérdida de bosque, ¿qué efecto en cadena puede producir?',o:['Más lluvias en todo el país y fin de las sequías.','Cambios en el ciclo del agua, pérdida de especies y conflictos por la tierra.','Disminución automática del precio de la carne en las ciudades.','Ningún efecto fuera de la región.'],k:1,e:'Las preguntas de pensamiento sistémico piden ver cómo un problema afecta lo ambiental, lo económico y lo social a la vez. Tema: pensamiento sistémico.'},
-{a:'sc',q:'El manual de convivencia de un colegio prohíbe a los estudiantes llevar el cabello largo. Según la jurisprudencia de la Corte Constitucional, esta norma puede vulnerar el derecho',o:['a la propiedad privada.','al libre desarrollo de la personalidad.','al voto.','a la seguridad social.'],k:1,e:'La Corte ha dicho varias veces que los manuales no pueden imponer la apariencia personal, porque eso afecta el libre desarrollo de la personalidad. Tema: derechos en la vida escolar.'},
-{a:'sc',q:'Un candidato dice en un debate: "mi rival no puede hablar de educación porque nunca terminó la universidad". Este argumento',o:['es válido, porque solo los profesionales opinan de educación.','evalúa las propuestas del rival con datos.','ataca a la persona en lugar de discutir sus propuestas.','demuestra que las propuestas del rival son malas.'],k:2,e:'Desacreditar a quien habla en vez de lo que dice es un argumento ad hominem. Tema: evaluar discursos y posturas.'},
-
-{a:'cn',q:'En la fotosíntesis las plantas usan luz, agua y dióxido de carbono. ¿Qué producen?',o:['Dióxido de carbono y agua','Glucosa y oxígeno','Proteínas y nitrógeno','Solo energía térmica'],k:1,e:'6CO₂ + 6H₂O + luz → C₆H₁₂O₆ (glucosa) + 6O₂. Tema: fotosíntesis.'},
-{a:'cn',q:'Dos plantas heterocigotas (Aa) para el color de flor se cruzan. Si "a" es recesivo, ¿qué porcentaje de la descendencia mostrará el rasgo recesivo?',o:['0 %','25 %','50 %','75 %'],k:1,e:'Aa × Aa da AA, Aa, Aa y aa: solo aa (1 de 4) muestra el rasgo recesivo. Tema: genética mendeliana.'},
-{a:'cn',q:'Desde la misma altura se dejan caer una pelota de 1 kg y otra de 2 kg, sin resistencia del aire. ¿Qué sucede?',o:['La de 2 kg llega primero.','La de 1 kg llega primero.','Llegan al mismo tiempo.','La de 2 kg cae con el doble de aceleración.'],k:2,e:'En caída libre la aceleración es la gravedad (≈ 9,8 m/s²) para cualquier masa. Tema: caída libre.'},
-{a:'cn',q:'Un bus recorre 120 km en 1,5 horas. ¿Cuál es su rapidez media?',o:['180 km/h','60 km/h','80 km/h','90 km/h'],k:2,e:'Rapidez = distancia ÷ tiempo = 120 ÷ 1,5 = 80 km/h. Tema: cinemática.'},
-{a:'cn',q:'Una solución tiene pH 3. Se puede afirmar que es',o:['básica','neutra','ácida','salina neutra'],k:2,e:'pH menor que 7 es ácido, 7 es neutro y mayor que 7 es básico. Tema: ácidos y bases.'},
-{a:'cn',q:'Se tiene una mezcla de arena y sal. ¿Cuál procedimiento permite recuperar ambas por separado?',o:['Filtrar la mezcla seca.','Disolver en agua, filtrar la arena y evaporar el agua para obtener la sal.','Usar un imán.','Calentar la mezcla seca hasta que la arena se derrita.'],k:1,e:'La sal se disuelve y la arena no: el filtro retiene la arena y al evaporar queda la sal. Tema: separación de mezclas.'},
-{a:'cn',q:'Una estudiante pone plantas iguales bajo 4, 8 y 12 horas de luz al día, con la misma agua y tierra, y mide su crecimiento. ¿Cuál es la variable independiente?',o:['El crecimiento de las plantas','Las horas de luz','La cantidad de agua','El tipo de tierra'],k:1,e:'La variable independiente es la que el investigador cambia a propósito; el crecimiento es la dependiente y el agua y la tierra son controles. Tema: indagación y diseño experimental.'},
-{a:'cn',q:'En un ecosistema: pasto → conejos → zorros. Si se eliminan los zorros, lo más probable a mediano plazo es que',o:['los conejos disminuyan y el pasto aumente.','los conejos aumenten y el pasto disminuya.','nada cambie.','el pasto y los conejos aumenten sin límite.'],k:1,e:'Sin depredador los conejos se multiplican y consumen más pasto. Tema: relaciones tróficas.'},
-{a:'cn',q:'En un recipiente cerrado reaccionan 10 g de una sustancia A con 5 g de una sustancia B y no sobra ningún reactivo. ¿Cuál es la masa de los productos?',o:['5 g','10 g','15 g','50 g'],k:2,e:'Ley de conservación de la masa: la masa de los productos es igual a la de los reactivos (10 + 5 = 15 g). Tema: reacciones químicas.'},
-{a:'cn',q:'Tres bombillos están conectados en serie a una batería. Si uno se funde, ¿qué pasa con los otros dos?',o:['Brillan más.','Siguen igual.','Se apagan.','Solo se apaga el siguiente.'],k:2,e:'En serie hay un solo camino para la corriente: si se interrumpe en un punto, todo el circuito se abre. Tema: circuitos eléctricos.'},
-
-{a:'in',q:'Where can you see this notice?\n"Please keep your dog on a leash."',o:['In a park','In a bank','In a classroom','In a pharmacy'],k:0,e:'A "leash" is the rope for walking a dog; the notice belongs in a park. Part 1: signs and notices.'},
-{a:'in',q:'Which word matches the description?\n"You use them to cut paper."',o:['Glue','Scissors','Ruler','Eraser'],k:1,e:'Scissors (tijeras) cut paper. Part 2: vocabulary definitions.'},
-{a:'in',q:'Choose the best reply.\n"Can I borrow your pen?"',o:['Yes, I can.','Sure, here you are.','No, it is a pen.','I like pens.'],k:1,e:'"Sure, here you are" is the natural reply when you lend something. Part 3: short dialogues.'},
-{a:'in',q:'Choose the best reply.\n"How long have you lived in Ibagué?"',o:['Since three years.','In 2015.','For three years.','Three years ago I live.'],k:2,e:'"How long" with present perfect takes "for + period" or "since + point in time". Part 3: dialogues.'},
-{a:'in',q:'Complete: "My sister ___ to school by bus every day."',o:['go','goes','going','gone'],k:1,e:'Present simple, third person singular (she): goes. Part 4: grammar in context.'},
-{a:'in',q:'Complete: "Yesterday we ___ a great movie."',o:['watch','watches','watched','are watching'],k:2,e:'"Yesterday" asks for simple past: watched. Part 4: verb tenses.'},
-{a:'in',q:'Complete: "This is the ___ book I have ever read."',o:['good','better','best','most good'],k:2,e:'Superlative of "good" is "the best". Part 4: comparatives and superlatives.'},
-{a:'in',q:'Complete: "If it rains tomorrow, we ___ at home."',o:['stay','will stay','stayed','would stayed'],k:1,e:'First conditional: if + present, will + verb. Part 5: grammar.'},
-{a:'in',c:T3,q:'What does Maria do after work?',o:['She goes back to the hospital.','She exercises.','She sleeps.','She works on Sundays.'],k:1,e:'"She goes to the gym" means she exercises. Part 6: reading comprehension.'},
-{a:'in',c:T3,q:'Which statement is TRUE according to the text?',o:['Maria hates her job.','Maria never works on weekends.','Maria finds her job meaningful, even if it is demanding.','Maria works at night.'],k:2,e:'She likes it "because she can help people, although the hours are long". Part 7: inference.'}
+{
+"a": "lc",
+"c": "Se suele decir que los algoritmos de recomendación solo nos muestran lo que ya queremos ver. Pero la afirmación encierra una paradoja: si el algoritmo aprende de nuestras elecciones pasadas, y nuestras elecciones futuras dependen de lo que el algoritmo nos muestra, ¿en qué momento el deseo deja de ser nuestro? Sus defensores responden que el usuario siempre puede buscar otra cosa. La objeción es válida solo en apariencia: la libertad de buscar supone saber qué buscar, y nadie busca lo que ignora que existe. No se trata, entonces, de prohibir los algoritmos, sino de exigir que de vez en cuando muestren aquello que no hemos pedido.",
+"q": "¿Cuál es la tesis que defiende el autor?",
+"o": [
+"Los algoritmos de recomendación deberían prohibirse porque manipulan el deseo.",
+"El usuario es libre porque siempre puede buscar otro contenido.",
+"Los algoritmos deberían mostrar también contenidos no solicitados, para no encerrar al usuario en lo que ya conoce.",
+"Los algoritmos solo muestran lo que el usuario realmente quiere ver."
+],
+"k": 2,
+"e": "El autor descarta prohibirlos («no se trata de prohibir») y propone que muestren «aquello que no hemos pedido». Las opciones B y D son posturas que él critica. Tema: identificar la tesis."
+},
+{
+"a": "lc",
+"c": "Se suele decir que los algoritmos de recomendación solo nos muestran lo que ya queremos ver. Pero la afirmación encierra una paradoja: si el algoritmo aprende de nuestras elecciones pasadas, y nuestras elecciones futuras dependen de lo que el algoritmo nos muestra, ¿en qué momento el deseo deja de ser nuestro? Sus defensores responden que el usuario siempre puede buscar otra cosa. La objeción es válida solo en apariencia: la libertad de buscar supone saber qué buscar, y nadie busca lo que ignora que existe. No se trata, entonces, de prohibir los algoritmos, sino de exigir que de vez en cuando muestren aquello que no hemos pedido.",
+"q": "En el texto, la frase «la libertad de buscar supone saber qué buscar, y nadie busca lo que ignora que existe» cumple la función de",
+"o": [
+"refutar la objeción de los defensores mostrando que se apoya en un supuesto falso.",
+"conceder la razón a los defensores de los algoritmos.",
+"dar un ejemplo de cómo funcionan los algoritmos.",
+"definir el concepto de libertad que usa el autor."
+],
+"k": 0,
+"e": "Los defensores suponen que basta con poder buscar; el autor muestra que esa libertad depende de conocer las opciones. Es una refutación. Tema: función de un enunciado en la argumentación."
+},
+{
+"a": "lc",
+"c": "Se suele decir que los algoritmos de recomendación solo nos muestran lo que ya queremos ver. Pero la afirmación encierra una paradoja: si el algoritmo aprende de nuestras elecciones pasadas, y nuestras elecciones futuras dependen de lo que el algoritmo nos muestra, ¿en qué momento el deseo deja de ser nuestro? Sus defensores responden que el usuario siempre puede buscar otra cosa. La objeción es válida solo en apariencia: la libertad de buscar supone saber qué buscar, y nadie busca lo que ignora que existe. No se trata, entonces, de prohibir los algoritmos, sino de exigir que de vez en cuando muestren aquello que no hemos pedido.",
+"q": "¿Con cuál de estas afirmaciones estaría en DESACUERDO el autor?",
+"o": [
+"La relación entre el usuario y el algoritmo es circular.",
+"Los gustos de una persona pueden ser moldeados por lo que se le muestra.",
+"Regular los algoritmos es preferible a prohibirlos.",
+"Si un usuario no encuentra contenidos distintos, es porque no ha querido buscarlos."
+],
+"k": 3,
+"e": "La opción D repite la objeción de los defensores que el autor rechaza: uno no puede buscar lo que no sabe que existe. B, C y A se desprenden del texto. Tema: inferir la postura del autor ante nuevas afirmaciones."
+},
+{
+"a": "lc",
+"c": "Cuando vemos que una bola de billar golpea a otra y la segunda se mueve, decimos que la primera causó ese movimiento. Sin embargo, lo único que observamos es que un hecho ocurre después del otro, una y otra vez. La conexión necesaria entre ambos no la vemos: la pone nuestra mente, acostumbrada por la repetición. Por eso, nada en la experiencia pasada garantiza que mañana las cosas se comporten de la misma manera.",
+"q": "Según el texto, la idea de que un hecho causa otro proviene de",
+"o": [
+"la observación directa de la conexión entre los hechos.",
+"el hábito de la mente ante sucesos que se repiten.",
+"las leyes de la física, que son necesarias.",
+"un razonamiento matemático sobre el movimiento."
+],
+"k": 1,
+"e": "El texto dice que la conexión «la pone nuestra mente, acostumbrada por la repetición». Es la postura de David Hume. Tema: comprensión de textos filosóficos."
+},
+{
+"a": "lc",
+"c": "Cuando vemos que una bola de billar golpea a otra y la segunda se mueve, decimos que la primera causó ese movimiento. Sin embargo, lo único que observamos es que un hecho ocurre después del otro, una y otra vez. La conexión necesaria entre ambos no la vemos: la pone nuestra mente, acostumbrada por la repetición. Por eso, nada en la experiencia pasada garantiza que mañana las cosas se comporten de la misma manera.",
+"q": "¿Qué conclusión se sigue del texto?",
+"o": [
+"La ciencia no sirve para nada porque no conoce las causas.",
+"Las bolas de billar no se mueven por el golpe.",
+"Las predicciones basadas en la experiencia no son ciertas de manera absoluta.",
+"El futuro será siempre distinto del pasado."
+],
+"k": 2,
+"e": "Si nada garantiza que el futuro se parezca al pasado, las predicciones son probables, no seguras. A y D exageran la conclusión; B niega algo que el texto no niega. Tema: conclusiones válidas y generalizaciones excesivas."
+},
+{
+"a": "lc",
+"c": "Cuando vemos que una bola de billar golpea a otra y la segunda se mueve, decimos que la primera causó ese movimiento. Sin embargo, lo único que observamos es que un hecho ocurre después del otro, una y otra vez. La conexión necesaria entre ambos no la vemos: la pone nuestra mente, acostumbrada por la repetición. Por eso, nada en la experiencia pasada garantiza que mañana las cosas se comporten de la misma manera.",
+"q": "Un ingeniero replica: «Gracias a la idea de causa hemos construido puentes que no se caen». Frente a la tesis del texto, esta réplica",
+"o": [
+"no la refuta, porque el éxito práctico de la idea de causa no prueba que la conexión necesaria se observe.",
+"la confirma, porque los puentes se construyen por costumbre.",
+"la refuta, porque demuestra que la conexión causal se puede observar.",
+"es irrelevante, porque el texto habla de billar y no de ingeniería."
+],
+"k": 0,
+"e": "El texto no niega que la idea de causa sea útil; niega que la conexión se perciba o esté garantizada. Que algo funcione no prueba su fundamento. Tema: evaluar contraargumentos."
+},
+{
+"a": "lc",
+"c": "Una infografía de la alcaldía afirma: «Gracias a la nueva ciclorruta, los accidentes de ciclistas bajaron 40 %».\nDatos oficiales:\n• 2024 (sin ciclorruta): 50 accidentes; 2.000 ciclistas diarios.\n• 2025 (con ciclorruta): 30 accidentes; 1.000 ciclistas diarios.",
+"q": "¿Cuál es la objeción más sólida contra la afirmación de la infografía?",
+"o": [
+"Los datos de un solo año no permiten hacer ninguna afirmación.",
+"Una reducción de 50 a 30 accidentes no equivale al 40 %.",
+"La alcaldía tiene interés en mostrar sus obras, por lo que el dato es falso.",
+"El número de ciclistas se redujo a la mitad, así que la proporción de accidentes por ciclista en realidad aumentó."
+],
+"k": 3,
+"e": "50 ÷ 2.000 = 2,5 % y 30 ÷ 1.000 = 3 %: el riesgo por ciclista subió. B es falsa (20 de 50 sí es 40 %) y C descarta el dato sin analizarlo. Tema: lectura crítica de textos discontinuos."
+},
+{
+"a": "lc",
+"q": "Un vecino argumenta: «Desde que instalaron la antena de celular en el barrio aumentaron los casos de gripa; por lo tanto, la antena causa gripa». ¿Qué dato debilitaría MÁS este argumento?",
+"o": [
+"La antena fue instalada por una empresa extranjera.",
+"En la misma temporada de lluvias, los casos de gripa aumentaron igual en barrios sin antena.",
+"Muchos vecinos están molestos con la antena.",
+"Algunos vecinos que viven cerca de la antena no se enfermaron."
+],
+"k": 1,
+"e": "Si la gripa sube igual donde no hay antena, el aumento se explica por otra causa común (la temporada). D debilita poco: no todos se enferman por ninguna causa. Tema: correlación vs. causalidad."
+},
+{
+"a": "lc",
+"q": "«El funcionario me atendió con una amabilidad impecable: sonrió, me ofreció tinto, elogió mi corbata y me pidió volver el lunes. Era la séptima vez que me pedía volver el lunes.»\n¿Qué efecto produce la última oración?",
+"o": [
+"Muestra que el narrador está agradecido con el funcionario.",
+"Indica que el narrador olvidó la fecha de su cita.",
+"Revela, con ironía, que la amabilidad encubre que el trámite nunca avanza.",
+"Explica por qué el funcionario elogió la corbata."
+],
+"k": 2,
+"e": "El contraste entre la cortesía y la séptima repetición crea ironía: la amabilidad es una forma de no resolver. Tema: ironía y sentido global de textos literarios."
+},
+{
+"a": "lc",
+"q": "Texto A: «El examen estandarizado es justo porque mide a todos con la misma vara».\nTexto B: «Medir con la misma vara a quienes no tuvieron las mismas oportunidades no es justicia, es indiferencia».\n¿En qué coinciden ambos textos?",
+"o": [
+"En que el examen evalúa a todos con el mismo criterio, aunque discrepan sobre si eso es justo.",
+"En que el examen estandarizado es injusto.",
+"En que todos los estudiantes tuvieron las mismas oportunidades.",
+"En que el examen debería eliminarse."
+],
+"k": 0,
+"e": "El texto B no niega que la vara sea la misma; cuestiona que eso sea justo. El punto común es el criterio igual; la diferencia es la valoración. Tema: comparar perspectivas."
+},
+{
+"a": "ma",
+"q": "Un producto sube de precio un 20 % y, un mes después, baja un 20 %. Respecto al precio inicial, el precio final es",
+"o": [
+"igual.",
+"2 % menor.",
+"4 % mayor.",
+"4 % menor."
+],
+"k": 3,
+"e": "P × 1,20 × 0,80 = 0,96 P: queda 4 % por debajo. El segundo 20 % se calcula sobre un valor mayor. Tema: variaciones porcentuales sucesivas."
+},
+{
+"a": "ma",
+"q": "En una urna hay 4 balotas rojas y 6 azules. Se sacan 2 balotas, una tras otra, sin devolverlas. ¿Cuál es la probabilidad de que ambas sean rojas?",
+"o": [
+"2/15",
+"4/25",
+"2/5",
+"1/5"
+],
+"k": 0,
+"e": "4/10 × 3/9 = 12/90 = 2/15. La opción 4/25 corresponde a sacar con reposición. Tema: probabilidad de eventos dependientes."
+},
+{
+"a": "ma",
+"q": "El plan A de telefonía cobra $30.000 fijos más $200 por minuto. El plan B cobra $50.000 fijos más $100 por minuto. ¿Desde cuántos minutos al mes el plan B es más barato?",
+"o": [
+"Más de 100 minutos",
+"Más de 200 minutos",
+"Más de 250 minutos",
+"Nunca es más barato"
+],
+"k": 1,
+"e": "30.000 + 200x > 50.000 + 100x → 100x > 20.000 → x > 200. Tema: modelación con funciones lineales y desigualdades."
+},
+{
+"a": "ma",
+"q": "El curso 11A tiene 20 estudiantes con promedio de 3,8 y el curso 11B tiene 30 estudiantes con promedio de 4,2. ¿Cuál es el promedio de los 50 estudiantes juntos?",
+"o": [
+"4,0",
+"3,96",
+"4,1",
+"4,04"
+],
+"k": 3,
+"e": "(20 × 3,8 + 30 × 4,2) ÷ 50 = (76 + 126) ÷ 50 = 4,04. Promediar 3,8 y 4,2 da 4,0, pero ignora que los cursos tienen distinto tamaño. Tema: promedio ponderado."
+},
+{
+"a": "ma",
+"q": "En una maqueta a escala 1:50, el piso de una habitación mide 40 cm². ¿Cuál es el área real del piso?",
+"o": [
+"2.000 cm²",
+"20 m²",
+"10 m²",
+"1 m²"
+],
+"k": 2,
+"e": "Si las longitudes se multiplican por 50, las áreas se multiplican por 50² = 2.500. 40 × 2.500 = 100.000 cm² = 10 m². Tema: semejanza y escalas de área."
+},
+{
+"a": "ma",
+"q": "Una colonia de bacterias se duplica cada 3 horas. Si al comienzo hay 500 bacterias, ¿cuántas habrá a las 12 horas?",
+"o": [
+"2.000",
+"4.000",
+"8.000",
+"6.000"
+],
+"k": 2,
+"e": "En 12 horas hay 4 duplicaciones: 500 × 2⁴ = 8.000. La opción 2.000 supone un crecimiento lineal. Tema: crecimiento exponencial."
+},
+{
+"a": "ma",
+"q": "En una gráfica de barras el eje vertical empieza en 900. La barra de la empresa A llega a 950 y la de la empresa B a 1.000, así que la de B se ve el doble de alta. Alguien concluye que B vende el doble que A. La conclusión es incorrecta porque",
+"o": [
+"las gráficas de barras no sirven para comparar ventas.",
+"B vende 50 unidades menos que A.",
+"la altura de las barras no es proporcional a las ventas; B vende solo cerca de un 5 % más que A.",
+"el eje debería empezar en 1.000."
+],
+"k": 2,
+"e": "Al cortar el eje, se compara 50 contra 100 en lugar de 950 contra 1.000. (1.000 − 950) ÷ 950 ≈ 5,3 %. Tema: interpretar y argumentar sobre representaciones gráficas."
+},
+{
+"a": "ma",
+"q": "Una norma exige que las rampas tengan una pendiente máxima del 8 %. Una rampa sube 1 m de altura en una distancia horizontal de 12 m. ¿Cumple la norma?",
+"o": [
+"No, porque su pendiente es de aproximadamente 8,3 %.",
+"Sí, porque 12 m es una distancia larga.",
+"Sí, porque su pendiente es de aproximadamente 7,5 %.",
+"No, porque su pendiente es del 12 %."
+],
+"k": 0,
+"e": "Pendiente = altura ÷ distancia horizontal = 1 ÷ 12 ≈ 0,083 = 8,3 %, que supera el 8 %. Tema: razones y validación de afirmaciones."
+},
+{
+"a": "ma",
+"q": "Un televisor cuesta $119.000 con IVA del 19 % incluido. La tienda ofrece un 10 % de descuento sobre el precio sin IVA y luego cobra el IVA. ¿Cuánto se paga?",
+"o": [
+"$107.100",
+"$109.000",
+"$107.000",
+"$108.900"
+],
+"k": 0,
+"e": "Precio sin IVA: 119.000 ÷ 1,19 = 100.000. Con descuento: 90.000. Con IVA: 90.000 × 1,19 = 107.100. Tema: porcentajes en varios pasos."
+},
+{
+"a": "ma",
+"q": "Se va a elegir un comité de 3 personas entre 5 hombres y 4 mujeres. Si en el comité debe haber al menos una mujer, ¿cuántos comités distintos se pueden formar?",
+"o": [
+"84",
+"40",
+"64",
+"74"
+],
+"k": 3,
+"e": "Total de comités: C(9,3) = 84. Comités sin mujeres: C(5,3) = 10. 84 − 10 = 74. Tema: conteo y combinaciones."
+},
+{
+"a": "sc",
+"q": "Una fábrica arroja desechos al río del que se abastece todo un municipio y afecta el derecho colectivo a un ambiente sano. ¿Cuál es el mecanismo judicial más adecuado para proteger a la comunidad?",
+"o": [
+"La acción de tutela",
+"El derecho de petición",
+"La acción de cumplimiento",
+"La acción popular"
+],
+"k": 3,
+"e": "La acción popular (art. 88 de la Constitución) protege derechos colectivos como el ambiente sano. La tutela protege derechos fundamentales individuales. Tema: mecanismos de protección de derechos."
+},
+{
+"a": "sc",
+"q": "El presidente declara el estado de conmoción interior y expide decretos legislativos. Según la Constitución de 1991, ¿qué control tienen esos decretos?",
+"o": [
+"Ninguno, porque en estado de excepción el presidente tiene poder absoluto.",
+"La Corte Constitucional los revisa de forma automática.",
+"Solo los puede revisar la Procuraduría.",
+"Deben ser aprobados por los gobernadores."
+],
+"k": 1,
+"e": "El artículo 214 ordena enviar los decretos legislativos a la Corte Constitucional para que decida sobre su constitucionalidad, aunque nadie los demande. Tema: pesos y contrapesos entre las ramas del poder."
+},
+{
+"a": "sc",
+"q": "Se propone construir una represa que dará energía a la región, pero inundará tierras de un resguardo indígena. Un líder del resguardo afirma: «El río no es un recurso; es parte de nuestra historia y de nuestros muertos». Esta postura se fundamenta principalmente en",
+"o": [
+"un cálculo de los beneficios económicos del proyecto.",
+"un argumento técnico sobre la producción de energía.",
+"una valoración cultural e identitaria del territorio.",
+"el interés de obtener una mejor indemnización."
+],
+"k": 2,
+"e": "El líder no habla de costos ni de compensación: vincula el río con la memoria y la identidad. Tema: reconocer los fundamentos de una postura (multiperspectivismo)."
+},
+{
+"a": "sc",
+"q": "¿Cuál de estos hechos fue parte del contexto que llevó a la Constitución de 1991?",
+"o": [
+"El movimiento estudiantil de la «séptima papeleta» y los acuerdos de paz con guerrillas como el M-19.",
+"El fin del Frente Nacional en 1958.",
+"La independencia de Panamá.",
+"La firma del Acuerdo de Paz con las FARC."
+],
+"k": 0,
+"e": "La séptima papeleta (1990) impulsó la Asamblea Nacional Constituyente, en la que participó el M-19 tras su desmovilización. El Frente Nacional comenzó en 1958 y el acuerdo con las FARC es de 2016. Tema: historia de Colombia y ubicación temporal."
+},
+{
+"a": "sc",
+"q": "El Banco de la República sube su tasa de interés. ¿Cuál es el objetivo principal de esta medida?",
+"o": [
+"Aumentar el consumo para reactivar la economía.",
+"Bajar el precio del dólar de manera inmediata y garantizada.",
+"Aumentar los impuestos de las empresas.",
+"Encarecer el crédito para moderar el consumo y controlar la inflación."
+],
+"k": 3,
+"e": "Con tasas más altas los créditos cuestan más, se gasta menos y los precios suben más despacio. Tema: política monetaria."
+},
+{
+"a": "sc",
+"q": "Para reconstruir una batalla, un historiador usa como única fuente las memorias del general que la dirigió. ¿Cuál es la principal limitación de esta fuente?",
+"o": [
+"Es una fuente secundaria, porque fue escrita después.",
+"El general puede presentar los hechos de forma que justifiquen sus decisiones.",
+"Las memorias no sirven como fuente histórica.",
+"Un general no conoce lo que pasó en la batalla."
+],
+"k": 1,
+"e": "Es una fuente primaria valiosa, pero con interés propio: hay que contrastarla con otras. C y D exageran. Tema: análisis de fuentes y sesgos."
+},
+{
+"a": "sc",
+"q": "Colombia es una república unitaria y descentralizada. Esto significa que",
+"o": [
+"cada departamento puede expedir sus propias leyes y su propia constitución.",
+"el presidente nombra a gobernadores y alcaldes.",
+"los departamentos y municipios manejan sus propios asuntos con autonomía, pero las leyes las expide el Congreso para todo el país.",
+"los municipios no tienen ninguna autonomía."
+],
+"k": 2,
+"e": "En un Estado unitario hay un solo poder legislativo nacional; la descentralización da autonomía administrativa y fiscal a las entidades territoriales, que eligen a sus gobernantes. Tema: organización del Estado."
+},
+{
+"a": "sc",
+"q": "Un gobierno fija por decreto un precio máximo para el arroz por debajo de lo que cuesta producirlo. ¿Cuál es la consecuencia más probable a mediano plazo?",
+"o": [
+"Los productores siembran menos y aparecen escasez y venta informal a precios más altos.",
+"Baja el precio y aumenta la oferta.",
+"Los productores siembran más arroz.",
+"No hay ningún efecto, porque el arroz es un bien básico."
+],
+"k": 0,
+"e": "Si vender da pérdidas, se produce menos; con menos oferta y más demanda aparecen la escasez y el mercado negro. Tema: pensamiento sistémico y consecuencias de las decisiones económicas."
+},
+{
+"a": "sc",
+"q": "Un estudiante publica en redes sociales que un profesor «roba plata del colegio», sin ninguna prueba. El profesor se siente afectado. Según la jurisprudencia colombiana,",
+"o": [
+"el estudiante está protegido sin límites por la libertad de expresión.",
+"solo el rector puede decidir si la publicación se elimina.",
+"el profesor debe aceptarlo porque es un servidor de la comunidad.",
+"la libertad de expresión no ampara afirmaciones falsas que dañan el buen nombre, y el profesor puede pedir la rectificación."
+],
+"k": 3,
+"e": "La libertad de expresión tiene límites cuando choca con la honra y el buen nombre; quien es acusado sin pruebas puede pedir rectificación y, si no se da, acudir a la tutela. Tema: ponderación de derechos."
+},
+{
+"a": "sc",
+"q": "Un tratado de libre comercio elimina los aranceles al maíz importado. ¿Qué pareja de actores tendría, en principio, intereses OPUESTOS frente a esta medida?",
+"o": [
+"Los consumidores de arepas y las fábricas de alimento para animales.",
+"Los pequeños productores nacionales de maíz y las fábricas de alimento para animales que compran maíz.",
+"Los productores de maíz del Tolima y los del Huila.",
+"Los exportadores de maíz de otro país y los puertos colombianos."
+],
+"k": 1,
+"e": "El maíz importado más barato perjudica a quien lo produce aquí y beneficia a quien lo usa como insumo. A, C y D son parejas con intereses parecidos. Tema: identificar intereses de los actores."
+},
+{
+"a": "cn",
+"q": "Se mide la velocidad de reacción de una enzima a distintas temperaturas:\n20 °C: 12 · 30 °C: 25 · 40 °C: 38 · 50 °C: 20 · 60 °C: 3 (unidades arbitrarias).\n¿Qué conclusión es válida?",
+"o": [
+"La enzima funciona mejor mientras más alta es la temperatura.",
+"La temperatura no influye en la actividad de la enzima.",
+"La actividad aumenta hasta cerca de 40 °C y luego cae, posiblemente porque la enzima se desnaturaliza.",
+"A 60 °C la enzima trabaja más rápido que a 20 °C."
+],
+"k": 2,
+"e": "Los datos suben hasta 40 °C y bajan después. El calor excesivo deforma la proteína y la enzima pierde su función. Tema: interpretación de datos experimentales."
+},
+{
+"a": "cn",
+"q": "El daltonismo es un rasgo recesivo ligado al cromosoma X. Una mujer portadora (de visión normal) tiene hijos con un hombre de visión normal. ¿Qué proporción de sus HIJOS VARONES se espera que sea daltónica?",
+"o": [
+"0 %",
+"25 %",
+"50 %",
+"100 %"
+],
+"k": 2,
+"e": "Los varones reciben la X de la madre: la mitad recibe la X con el alelo y es daltónica. El 25 % es la proporción sobre el total de hijos, no solo sobre los varones. Tema: herencia ligada al sexo."
+},
+{
+"a": "cn",
+"q": "Un camión choca de frente contra un carro pequeño. Durante el choque,",
+"o": [
+"ambos ejercen fuerzas de igual magnitud, pero el carro sufre una aceleración mayor por su menor masa.",
+"el camión ejerce más fuerza sobre el carro que el carro sobre el camión.",
+"solo el camión ejerce fuerza, porque va más rápido.",
+"el carro ejerce más fuerza porque se deforma más."
+],
+"k": 0,
+"e": "Por la tercera ley de Newton las fuerzas son iguales y opuestas; con a = F/m, el de menor masa se acelera más. Tema: leyes de Newton."
+},
+{
+"a": "cn",
+"q": "Se lanza una pelota verticalmente hacia arriba, sin resistencia del aire. En el punto más alto de su trayectoria,",
+"o": [
+"la velocidad y la aceleración son cero.",
+"la aceleración cambia de dirección y apunta hacia arriba.",
+"la velocidad es máxima y la aceleración es cero.",
+"la velocidad es cero y la aceleración es de 9,8 m/s² hacia abajo."
+],
+"k": 3,
+"e": "La gravedad actúa todo el tiempo; si la aceleración fuera cero en la cima, la pelota se quedaría quieta allí. Tema: movimiento vertical y conceptos de velocidad y aceleración."
+},
+{
+"a": "cn",
+"q": "En la reacción 2H₂ + O₂ → 2H₂O se mezclan 4 g de H₂ con 40 g de O₂ (masas molares: H₂ = 2 g/mol; O₂ = 32 g/mol; H₂O = 18 g/mol). ¿Cuál es el reactivo límite y cuánta agua se forma?",
+"o": [
+"El O₂; se forman 45 g de agua.",
+"El H₂; se forman 36 g de agua.",
+"El O₂; se forman 40 g de agua.",
+"El H₂; se forman 44 g de agua."
+],
+"k": 1,
+"e": "4 g de H₂ = 2 mol, que necesitan 1 mol de O₂ (32 g); hay 1,25 mol, así que sobra O₂ y el límite es el H₂. 2 mol de H₂ dan 2 mol de agua = 36 g. Tema: estequiometría."
+},
+{
+"a": "cn",
+"q": "Una jeringa sellada contiene aire. A temperatura constante se empuja el émbolo hasta reducir el volumen a la mitad. ¿Qué ocurre con la presión del gas?",
+"o": [
+"No cambia, porque la cantidad de gas es la misma.",
+"Se reduce a la mitad, porque hay menos espacio.",
+"Se duplica, porque las partículas chocan con más frecuencia contra las paredes.",
+"Se cuadruplica, porque el volumen cambió dos veces."
+],
+"k": 2,
+"e": "Ley de Boyle: P × V es constante a temperatura constante. Si V se reduce a la mitad, P se duplica. Tema: comportamiento de los gases."
+},
+{
+"a": "cn",
+"q": "Un pesticida que no se degrada se aplica en un cultivo junto a un lago. En la cadena alimenticia algas → pulgas de agua → peces pequeños → garzas, ¿en qué organismo se espera la mayor concentración del pesticida por gramo de tejido?",
+"o": [
+"En las garzas, porque acumulan el pesticida de todo lo que comen.",
+"En las pulgas de agua.",
+"En los peces pequeños, porque son los más numerosos.",
+"En las algas, porque están en contacto directo con el agua."
+],
+"k": 0,
+"e": "Las sustancias que no se degradan se acumulan y su concentración aumenta en cada nivel trófico (biomagnificación). Tema: ecología y contaminación."
+},
+{
+"a": "cn",
+"q": "Para probar si un fertilizante aumenta el crecimiento, un estudiante pone 5 plantas con fertilizante junto a una ventana y 5 plantas sin fertilizante en un cuarto oscuro. Las fertilizadas crecen más. ¿Cuál es el principal problema del experimento?",
+"o": [
+"Usó muy pocas plantas.",
+"Debió usar más fertilizante.",
+"No midió la temperatura.",
+"Cambió dos variables a la vez (fertilizante y luz), así que no puede saber cuál produjo el efecto."
+],
+"k": 3,
+"e": "Un buen diseño cambia solo la variable independiente y mantiene iguales las demás. Aquí la luz explica el resultado tan bien como el fertilizante. Tema: indagación y control de variables."
+},
+{
+"a": "cn",
+"q": "Dos bombillos idénticos se conectan a la misma batería, primero en serie y luego en paralelo. ¿En qué caso brilla más cada bombillo?",
+"o": [
+"En serie, porque la corriente pasa por los dos.",
+"En paralelo, porque cada bombillo recibe el voltaje completo de la batería.",
+"Igual en ambos casos.",
+"En serie, porque la resistencia total es menor."
+],
+"k": 1,
+"e": "En serie el voltaje se reparte (cada uno recibe la mitad); en paralelo cada uno tiene el voltaje total y por él pasa más corriente. En serie la resistencia total es mayor, no menor. Tema: circuitos eléctricos."
+},
+{
+"a": "cn",
+"q": "Un cultivo de bacterias se trata con un antibiótico y mueren casi todas. Las sobrevivientes se reproducen y, al aplicar de nuevo el antibiótico, muchas más sobreviven. ¿Cuál es la mejor explicación?",
+"o": [
+"El antibiótico hizo que las bacterias se volvieran resistentes.",
+"Las bacterias aprendieron a defenderse del antibiótico.",
+"Algunas bacterias ya tenían una variación que las hacía resistentes; sobrevivieron y la heredaron a su descendencia.",
+"El antibiótico perdió su efecto con el tiempo."
+],
+"k": 2,
+"e": "El antibiótico no crea la resistencia: selecciona a las que ya la tenían. Es selección natural. Tema: evolución."
+},
+{
+"a": "in",
+"q": "What does this notice mean?\n«Passengers must not leave bags unattended. Unattended items will be removed and may be destroyed.»",
+"o": [
+"You must carry your bags at all times or they may be taken away.",
+"You can leave your bags with a member of staff.",
+"Bags are not allowed in this area.",
+"Staff will destroy all bags they find."
+],
+"k": 0,
+"e": "«Unattended» means without anyone looking after it; such bags will be removed. D is too strong: they «may» be destroyed. Part 1: notices."
+},
+{
+"a": "in",
+"q": "Which word matches the description?\n«The money you pay every month to live in a house that belongs to someone else.»",
+"o": [
+"Loan",
+"Fee",
+"Tip",
+"Rent"
+],
+"k": 3,
+"e": "Rent = arriendo. A fee is a payment for a service, a tip is extra money for good service and a loan is money you borrow. Part 2: vocabulary."
+},
+{
+"a": "in",
+"q": "Choose the best reply.\n«I'm afraid the manager is in a meeting right now.»",
+"o": [
+"Yes, I am afraid too.",
+"Could I leave a message, then?",
+"The meeting is very afraid.",
+"No, I don't have a meeting."
+],
+"k": 1,
+"e": "«I'm afraid» here is a polite way to give bad news, not fear. The natural reply is to leave a message. Part 3: dialogues."
+},
+{
+"a": "in",
+"q": "Choose the best reply.\n«Would you mind closing the window?»",
+"o": [
+"Yes, I'll close it now.",
+"Yes, I mind it.",
+"Not at all. I'll do it right away.",
+"No, I wouldn't close it."
+],
+"k": 2,
+"e": "«Would you mind…?» asks if it bothers you. «Not at all» means «no problem». Answering «Yes» would mean that it bothers you. Part 3: dialogues."
+},
+{
+"a": "in",
+"q": "Complete: «By the time we arrived at the cinema, the movie ___.»",
+"o": [
+"had already started",
+"has already started",
+"already starts",
+"is already starting"
+],
+"k": 0,
+"e": "Past perfect (had + participle) shows an action finished before another past action (we arrived). Part 4: verb tenses."
+},
+{
+"a": "in",
+"q": "Complete: «If I ___ more free time, I would learn to play the guitar.»",
+"o": [
+"have",
+"would have",
+"will have",
+"had"
+],
+"k": 3,
+"e": "Second conditional (an imaginary present situation): if + past simple, would + verb. Part 5: conditionals."
+},
+{
+"a": "in",
+"q": "Complete: «She works on a farm, so she is used to ___ up at 4 a.m.»",
+"o": [
+"get",
+"getting",
+"got",
+"have got"
+],
+"k": 1,
+"e": "«Be used to» means «estar acostumbrado a» and is followed by -ing. Do not confuse it with «used to + verb» (a past habit). Part 5: grammar."
+},
+{
+"a": "in",
+"q": "Complete: «The final report ___ by the manager before the meeting tomorrow.»",
+"o": [
+"will be reviewed",
+"will review",
+"reviewed",
+"is reviewing"
+],
+"k": 0,
+"e": "The report does not review anything; it receives the action. Future passive: will be + participle. Part 5: passive voice."
+},
+{
+"a": "in",
+"c": "Working from home is often thought to make employees lazy. However, when a large travel company let some of its call-center staff work from home for nine months, it found the opposite: they were noticeably more productive than their colleagues in the office, mainly because they took fewer breaks and fewer sick days. Surprisingly, when the experiment ended, about half of the home workers chose to return to the office. They said they felt lonely, and they worried that being out of sight would hurt their chances of promotion.",
+"q": "What is the main purpose of the text?",
+"o": [
+"To prove that office workers are lazy.",
+"To explain how to get a promotion.",
+"To recommend that all companies close their offices.",
+"To show that a common belief about working from home is not completely true, and that the situation is more complex."
+],
+"k": 3,
+"e": "The text challenges the belief («However… it found the opposite») and then adds a complication (half returned to the office). Part 7: purpose of a text."
+},
+{
+"a": "in",
+"c": "Working from home is often thought to make employees lazy. However, when a large travel company let some of its call-center staff work from home for nine months, it found the opposite: they were noticeably more productive than their colleagues in the office, mainly because they took fewer breaks and fewer sick days. Surprisingly, when the experiment ended, about half of the home workers chose to return to the office. They said they felt lonely, and they worried that being out of sight would hurt their chances of promotion.",
+"q": "Why did some home workers decide to return to the office?",
+"o": [
+"Because they were less productive at home.",
+"Because they missed contact with people and were worried about their careers.",
+"Because the company forced them to return.",
+"Because they took too many sick days at home."
+],
+"k": 1,
+"e": "They «felt lonely» and worried that being «out of sight» would hurt their promotion. A and D contradict the text. Part 7: inference."
+}
 ];
 const N=Q.length,L='ICFES',$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ans=Array(N).fill(-1),i=0,name='Juan José';
-const save=()=>{try{localStorage.setItem('dx-s11',JSON.stringify({ans,i,name}))}catch(e){}};
+// Número de WhatsApp de Elegible (formato internacional, sin + ni espacios)
+const WA_ELEGIBLE='573001348259';
+// Fechas Icfes 2027. Calendario A: 22 de agosto; calendario B: 18 de abril.
+const CAL={
+  A:{d:new Date(2027,7,22),txt:'domingo 22 de agosto de 2027',corto:'22 de agosto',
+     nota:'Calendario A 2027: examen el domingo 22 de agosto. Las fechas de inscripción las publica el Icfes en icfes.gov.co y normalmente el colegio hace el registro.'},
+  B:{d:new Date(2027,3,18),txt:'domingo 18 de abril de 2027',corto:'18 de abril',
+     nota:'Calendario B 2027: registro ordinario del 1 de diciembre de 2026 al 29 de enero de 2027 (normalmente lo hace el colegio), examen el 18 de abril y resultados el 11 de junio.'}
+};
+let ans=Array(N).fill(-1),i=0,name='',cal='A';
+const save=()=>{try{localStorage.setItem('dx-s11',JSON.stringify({ans,i,name,cal}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem('dx-s11'))}catch(e){return null}};
+const hoy=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const diasA=d=>Math.max(0,Math.round((d-hoy())/864e5));
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmt=d=>d.getDate()+' '+MES[d.getMonth()];
 
-// cuenta regresiva y hoja decorativa
-const now=new Date(),ex=new Date(2027,3,18),days=Math.max(0,Math.ceil((ex-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
-$('dias').textContent=days+' días';
+// cuenta regresiva según el calendario elegido
+function setCal(c){cal=CAL[c]?c:'A';$('calL').textContent=cal;$('exd').textContent=CAL[cal].txt;$('dias').textContent=diasA(CAL[cal].d)+' días';
+  document.querySelectorAll('input[name=cal]').forEach(r=>r.checked=r.value===cal)}
+document.querySelectorAll('input[name=cal]').forEach(r=>r.addEventListener('change',()=>setCal(r.value)));
+setCal('A');
 $('sheet').innerHTML=Array.from({length:20},(_,r)=>'<div>'+[0,1,2,3].map(c=>`<i class="${(r*7+3)%4===c&&r<13?'f':''}"></i>`).join('')+'</div>').join('');
 
-const st=load();
-if(st&&st.ans&&st.ans.length===N&&st.ans.some(x=>x>=0)){$('resume').classList.remove('hide');if(st.name)$('nombre').value=st.name}
+function checkResume(){const st=load();const ok=st&&st.ans&&st.ans.length===N&&st.ans.some(x=>x>=0);
+  $('resume').classList.toggle('hide',!ok);if(ok){if(st.name)$('nombre').value=st.name;if(st.cal)setCal(st.cal)}}
+checkResume();
 
 function show(s){['intro','quiz','res'].forEach(x=>$(x).classList.toggle('hide',x!==s));window.scrollTo(0,0)}
 function render(){
@@ -253,13 +840,13 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)re
 $('next').addEventListener('click',()=>{if(ans[i]<0)return;if(i<N-1){i++;save();render();window.scrollTo(0,0)}else results()});
 $('prev').addEventListener('click',()=>{if(i>0){i--;render()}});
 document.addEventListener('keydown',e=>{if($('quiz').classList.contains('hide'))return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0){ans[i]=k;save();render()}if(e.key==='ArrowRight'||e.key==='Enter')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
-$('start').addEventListener('click',()=>{name=$('nombre').value.trim()||'Estudiante';ans=Array(N).fill(-1);i=0;save();show('quiz');render()});
-$('resume').addEventListener('click',()=>{ans=st.ans;i=Math.min(st.i||0,N-1);name=$('nombre').value.trim()||st.name||'Estudiante';const first=ans.indexOf(-1);if(first<0)return results();i=first;show('quiz');render()});
-$('again').addEventListener('click',()=>{ans=Array(N).fill(-1);i=0;save();show('intro')});
+$('start').addEventListener('click',()=>{name=$('nombre').value.trim();if(!name){$('nombre').focus();$('nombre').placeholder='Escribe tu nombre para empezar';return}ans=Array(N).fill(-1);i=0;save();show('quiz');render()});
+$('resume').addEventListener('click',()=>{const st=load();if(!st)return;ans=st.ans;name=$('nombre').value.trim()||st.name||'Estudiante';const first=ans.indexOf(-1);if(first<0)return results();i=first;show('quiz');render()});
+$('again').addEventListener('click',()=>{ans=Array(N).fill(-1);i=0;save();checkResume();show('intro')});
 
 const LV={lc:[35,50,65],ma:[35,50,70],sc:[40,55,70],cn:[40,55,69],in:[36,57,70]};
 const lvl=(a,s)=>{const t=LV[a];if(a==='in')return s<=t[0]?'A−':s<=t[1]?'A1':s<=t[2]?'A2':'B1 o más';return 'Nivel '+(s<=t[0]?1:s<=t[1]?2:s<=t[2]?3:4)};
-const TIPS={lc:'leer a diario un texto de opinión y responder: tesis, argumentos, supuestos y conectores; practicar falacias y textos con tablas',ma:'repasar porcentajes, proporciones, funciones lineales, áreas, Pitágoras, estadística y probabilidad con problemas de contexto',sc:'estudiar la Constitución de 1991 (derechos, mecanismos, ramas del poder), historia de Colombia del siglo XX y preguntas de perspectivas',cn:'repasar genética, ecología, fotosíntesis, cinemática, circuitos, pH, mezclas y diseño experimental',in:'practicar tiempos verbales, condicionales y comparativos, y leer textos cortos en inglés con preguntas'};
+const TIPS={lc:'leer a diario un texto de opinión o de filosofía y responder: tesis, argumentos, supuestos, contraargumentos e ironía; practicar falacias y textos con tablas y gráficas',ma:'repasar porcentajes sucesivos, promedio ponderado, escalas, funciones lineales y exponenciales, probabilidad, conteo y lectura crítica de gráficas',sc:'estudiar la Constitución de 1991 (mecanismos, estados de excepción, organización del Estado), historia de Colombia, economía básica y análisis de intereses y fuentes',cn:'repasar herencia ligada al sexo, evolución, biomagnificación, leyes de Newton, gases, estequiometría, circuitos y diseño experimental con datos',in:'practicar past perfect, condicionales, voz pasiva y «be used to», expresiones de cortesía y lectura de textos B1 con inferencias'};
 
 function results(){
   const sc={};let tot=0,wt=0,txt=[];
@@ -272,19 +859,29 @@ function results(){
   $('verdict').textContent=v;
   $('vtext').textContent=(strong.length?`Fortalezas: ${strong.map(a=>AREAS[a].toLowerCase()).join(', ')}. `:'')+(weak.length?`Prioridad: ${weak.map(a=>AREAS[a].toLowerCase()).join(' y ')}. Las áreas con peso 3 (todas menos inglés) son las que más mueven el global.`:'Todas las áreas están en 70 o más: el reto ahora es sostenerlo con simulacros completos.');
   const p1=weak[0]||ord[0],p2=weak[1]||ord[1];
-  $('plintro').textContent=`Con ${days} días por delante, unas 2 horas diarias de lunes a viernes y un bloque de práctica el sábado alcanzan. Prioridad: ${AREAS[p1].toLowerCase()} y ${AREAS[p2].toLowerCase()}.`;
+  const C=CAL[cal],days=diasA(C.d);
+  $('plh').textContent='Plan de estudio hasta el '+C.corto;
+  $('plnote').textContent=C.nota;
+  $('plintro').textContent=days>0?`Con ${days} días por delante, unas 2 horas diarias de lunes a viernes y un bloque de práctica el sábado alcanzan. Prioridad: ${AREAS[p1].toLowerCase()} y ${AREAS[p2].toLowerCase()}.`:'El examen ya pasó o es hoy: usa este resultado para ubicarte y preparar el siguiente.';
+  // reparte los días que faltan en 5 etapas (el cierre es la última semana)
+  const ini=hoy(),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const cierre=Math.min(6,Math.max(1,Math.floor(days/5))),resto=Math.max(0,days-cierre-1),fr=[.27,.27,.26,.20];
+  let cur=ini;const rng=[];
+  fr.forEach((f,k)=>{const fin=k<3?add(cur,Math.max(0,Math.round(resto*f)-1)):add(C.d,-cierre-1);rng.push(fmt(cur)+' – '+fmt(fin));cur=add(fin,1)});
+  rng.push(days>0?fmt(add(C.d,-cierre))+' – '+fmt(add(C.d,-1)):'—');
   const P=[
-    ['1. Bases','14 dic – 10 ene',`Repasar teoría de ${AREAS[p1].toLowerCase()}: ${TIPS[p1]}. 30 minutos diarios de lectura crítica.`],
-    ['2. Refuerzo','11 ene – 14 feb',`${AREAS[p2]}: ${TIPS[p2]}. Alternar con las demás áreas un día cada una. Confirmar con el colegio la inscripción antes del 29 de enero.`],
-    ['3. Práctica tipo Icfes','15 feb – 21 mar','Preguntas por área con cronómetro (unos 2 minutos por pregunta). Un simulacro completo cada dos sábados y anotar cada error en un cuaderno con el tema.'],
-    ['4. Simulacros','22 mar – 11 abr','Simulacro completo cada sábado en dos sesiones de 4 horas, como el examen real. Repetir este diagnóstico para medir el avance.'],
-    ['5. Cierre','12 – 17 abr','Solo repasar el cuaderno de errores y fórmulas clave. Dormir bien, revisar la citación y el sitio del examen.']
+    ['1. Bases',rng[0],`Repasar teoría de ${AREAS[p1].toLowerCase()}: ${TIPS[p1]}. 30 minutos diarios de lectura crítica.`],
+    ['2. Refuerzo',rng[1],`${AREAS[p2]}: ${TIPS[p2]}. Alternar con las demás áreas un día cada una. Confirmar con el colegio que la inscripción esté hecha.`],
+    ['3. Práctica tipo Icfes',rng[2],'Preguntas por área con cronómetro (unos 2 minutos por pregunta). Un simulacro completo cada dos sábados y anotar cada error en un cuaderno con el tema.'],
+    ['4. Simulacros',rng[3],'Simulacro completo cada sábado en dos sesiones de 4 horas, como el examen real. Repetir este diagnóstico para medir el avance.'],
+    ['5. Cierre',rng[4],'Solo repasar el cuaderno de errores y fórmulas clave. Dormir bien, revisar la citación y el sitio del examen.']
   ];
   $('plan').innerHTML=P.map(r=>`<tr><td><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('');
   $('rev').innerHTML=Q.map((q,j)=>{const ok=ans[j]===q.k;return `<div class="rev"><span class="tag ${ok?'ok':'bad'}">${j+1}. ${AREAS[q.a]} · ${ok?'Correcta':'Incorrecta'}</span><p style="margin:.3em 0;white-space:pre-line">${esc(q.q)}</p><p class="sm" style="margin:.2em 0">${ok?'':`Marcaste ${'ABCD'[ans[j]]??'—'}. `}Respuesta: <b>${'ABCD'[q.k]}. ${esc(q.o[q.k])}</b></p><p class="sm mut" style="margin:.2em 0">${esc(q.e)}</p></div>`}).join('');
-  txt=[`Diagnóstico Saber 11 – ${name}`,`Global estimado: ${g}/500`,...Object.keys(AREAS).map(a=>`${AREAS[a]}: ${sc[a].s}/100 (${sc[a].ok}/${sc[a].n}, ${lvl(a,sc[a].s)})`),`Prioridad: ${AREAS[p1]} y ${AREAS[p2]}`];
+  txt=[`Diagnóstico Saber 11 – ${name} (calendario ${cal})`,`Global estimado: ${g}/500`,...Object.keys(AREAS).map(a=>`${AREAS[a]}: ${sc[a].s}/100 (${sc[a].ok}/${sc[a].n}, ${lvl(a,sc[a].s)})`),`Prioridad: ${AREAS[p1]} y ${AREAS[p2]}`];
   const msg=txt.join('\n');
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('wa').href=`https://wa.me/${WA_ELEGIBLE}?text=`+encodeURIComponent('Hola, Elegible. Hice el diagnóstico Saber 11 y quiero mi plan personalizado.\n\n'+msg);
+  $('share').href='https://wa.me/?text='+encodeURIComponent(msg+'\n\nHazlo tú también: '+location.href.split('#')[0]);
   $('copy').onclick=()=>{navigator.clipboard.writeText(msg).then(()=>$('copied').textContent='Resultado copiado.').catch(()=>$('copied').textContent='No se pudo copiar; usa el botón de WhatsApp.')};
   show('res');
 }
