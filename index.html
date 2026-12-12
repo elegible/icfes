@@ -118,6 +118,30 @@ button,input{font:inherit}
 </section>
 
 <style>
+.cform{display:grid;gap:14px;max-width:460px}
+.cform label{display:grid;gap:6px;font-weight:600}
+.cform input[type=tel],.cform input[type=email]{min-height:46px;font-size:16px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.cform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.cform .chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.cerr{color:var(--bad);font-size:14px;margin:0}
+</style>
+<section id="contact" class="hide">
+  <div class="card">
+    <p class="sm mut" style="margin:0 0 6px">Último paso</p>
+    <h2 style="margin-top:0">Tu resultado está listo</h2>
+    <p>Déjanos un WhatsApp para enviarte tu plan de estudio. Puede ser el tuyo o el de tu papá, mamá o acudiente.</p>
+    <form class="cform" id="fc" novalidate>
+      <label>WhatsApp de contacto<input id="wanum" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="300 123 4567"></label>
+      <label>Correo <span class="sm mut" style="font-weight:400">(opcional)</span><input id="correo" type="email" autocomplete="email" maxlength="150"></label>
+      <label class="chk"><input type="checkbox" id="okdatos"><span>Soy mayor de edad, o mi papá, mamá o acudiente autoriza que Elegible trate estos datos para enviarme mi resultado y mi plan de estudio, según la Ley 1581 de 2012. Pueden pedir que los borren en cualquier momento escribiendo al WhatsApp 300 134 8259.</span></label>
+      <label class="chk"><input type="checkbox" id="okwa"><span>Quiero recibir por WhatsApp recordatorios y novedades del Saber 11.</span></label>
+      <p class="cerr hide" id="cerr" role="alert"></p>
+      <button class="btn" type="submit">Ver mi resultado</button>
+    </form>
+  </div>
+</section>
+
+<style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .big{font-size:clamp(56px,10vw,88px);font-weight:700;line-height:1;color:var(--blue)}
 .rows{display:grid;gap:14px}
@@ -824,7 +848,7 @@ function checkResume(){const st=load();const ok=st&&st.ans&&st.ans.length===N&&s
   $('resume').classList.toggle('hide',!ok);if(ok){if(st.name)$('nombre').value=st.name;if(st.cal)setCal(st.cal)}}
 checkResume();
 
-function show(s){['intro','quiz','res'].forEach(x=>$(x).classList.toggle('hide',x!==s));window.scrollTo(0,0)}
+function show(s){['intro','quiz','contact','res'].forEach(x=>$(x).classList.toggle('hide',x!==s));window.scrollTo(0,0)}
 function render(){
   const q=Q[i];
   $('area').textContent=AREAS[q.a];$('num').textContent=`Pregunta ${i+1} de ${N}`;
@@ -837,12 +861,33 @@ function render(){
   $('next').disabled=ans[i]<0;
 }
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.j;save();render()});
-$('next').addEventListener('click',()=>{if(ans[i]<0)return;if(i<N-1){i++;save();render();window.scrollTo(0,0)}else results()});
+$('next').addEventListener('click',()=>{if(ans[i]<0)return;if(i<N-1){i++;save();render();window.scrollTo(0,0)}else fin()});
 $('prev').addEventListener('click',()=>{if(i>0){i--;render()}});
 document.addEventListener('keydown',e=>{if($('quiz').classList.contains('hide'))return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0){ans[i]=k;save();render()}if(e.key==='ArrowRight'||e.key==='Enter')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 $('start').addEventListener('click',()=>{name=$('nombre').value.trim();if(!name){$('nombre').focus();$('nombre').placeholder='Escribe tu nombre para empezar';return}ans=Array(N).fill(-1);i=0;save();show('quiz');render()});
-$('resume').addEventListener('click',()=>{const st=load();if(!st)return;ans=st.ans;name=$('nombre').value.trim()||st.name||'Estudiante';const first=ans.indexOf(-1);if(first<0)return results();i=first;show('quiz');render()});
-$('again').addEventListener('click',()=>{ans=Array(N).fill(-1);i=0;save();checkResume();show('intro')});
+$('resume').addEventListener('click',()=>{const st=load();if(!st)return;ans=st.ans;name=$('nombre').value.trim()||st.name||'Estudiante';const first=ans.indexOf(-1);if(first<0)return fin();i=first;show('quiz');render()});
+$('again').addEventListener('click',()=>{if(revision){revision=false;try{history.replaceState(null,'',location.pathname)}catch(e){}}ans=Array(N).fill(-1);i=0;save();checkResume();show('intro')});
+
+// ---- Contacto y guardado en Supabase ----
+const SB_URL='https://wveuoziiscxvokplnvjk.supabase.co',SB_KEY='sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf';
+let revision=false,contacto=null;
+try{contacto=JSON.parse(localStorage.getItem('dx-s11-contacto'))}catch(e){}
+function fin(){if(contacto&&contacto.wa){results()}else{show('contact');if(contacto){$('correo').value=contacto.correo||''}}}
+['wanum','correo','okdatos'].forEach(id=>$(id).addEventListener('input',()=>$('cerr').classList.add('hide')));
+$('fc').addEventListener('submit',e=>{e.preventDefault();const w=$('wanum').value.replace(/\D/g,''),c=$('correo').value.trim();let m='';
+  if(!/^3\d{9}$/.test(w))m='Escribe un celular de 10 dígitos, sin +57 (ej. 3001234567).';else if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))m='Revisa el correo o déjalo vacío.';else if(!$('okdatos').checked)m='Para continuar, marca la autorización de datos.';
+  if(m){$('cerr').textContent=m;$('cerr').classList.remove('hide');return}
+  contacto={wa:w,correo:c,okwa:$('okwa').checked};try{localStorage.setItem('dx-s11-contacto',JSON.stringify(contacto))}catch(e){}
+  results()});
+function guardar(g,sc){if(revision||!contacto)return;const firma=cal+':'+ans.join(',');
+  try{if(localStorage.getItem('dx-s11-guardado')===firma)return;localStorage.setItem('dx-s11-guardado',firma)}catch(e){}
+  try{const qs=new URLSearchParams(location.search),eje={};Object.keys(AREAS).forEach(a=>eje[AREAS[a]]=sc[a].s);
+  const fila={convocatoria_id:'icfes-saber11',nombre:name.slice(0,120),whatsapp:'57'+contacto.wa,correo:contacto.correo||null,acepta_datos:true,acepta_whatsapp:!!contacto.okwa,
+    puntaje_total:g,puntaje_por_eje:eje,
+    respuestas:{calendario:cal,escala:'global de 500',items:Q.map((q,j)=>({area:AREAS[q.a],pregunta:q.q.slice(0,140),elegida:ans[j]>=0?q.o[ans[j]]:null,ok:ans[j]===q.k}))},
+    utm:{src:qs.get('src'),utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),referrer:document.referrer||null}};
+  fetch(SB_URL+'/rest/v1/diagnosticos',{method:'POST',keepalive:true,headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(fila)})
+    .then(r=>{if(!r.ok)r.text().then(t=>console.warn('Elegible: no se guardó el diagnóstico',r.status,t))}).catch(err=>console.warn('Elegible: sin conexión al guardar',err))}catch(err){console.warn(err)}}
 
 const LV={lc:[35,50,65],ma:[35,50,70],sc:[40,55,70],cn:[40,55,69],in:[36,57,70]};
 const lvl=(a,s)=>{const t=LV[a];if(a==='in')return s<=t[0]?'A−':s<=t[1]?'A1':s<=t[2]?'A2':'B1 o más';return 'Nivel '+(s<=t[0]?1:s<=t[1]?2:s<=t[2]?3:4)};
@@ -851,7 +896,7 @@ const TIPS={lc:'leer a diario un texto de opinión o de filosofía y responder: 
 function results(){
   const sc={};let tot=0,wt=0,txt=[];
   Object.keys(AREAS).forEach(a=>{const qs=Q.map((q,j)=>[q,j]).filter(([q])=>q.a===a);const ok=qs.filter(([q,j])=>ans[j]===q.k).length;sc[a]={ok,n:qs.length,s:Math.round(ok/qs.length*100)};tot+=sc[a].s*W[a];wt+=W[a]});
-  const g=Math.round(tot/wt*5);save();
+  const g=Math.round(tot/wt*5);if(!revision)save();
   $('rname').textContent='Resultado de '+name;$('glob').textContent=g;
   $('rows').innerHTML=Object.keys(AREAS).map(a=>{const s=sc[a].s,c=s<50?'lo':s<70?'mid':'';return `<div class="row"><div class="lab"><b>${AREAS[a]}<span class="pill">${lvl(a,s)}</span></b><span>${sc[a].ok}/${sc[a].n} · ${s}</span></div><div class="track"><i class="${c}" style="width:${Math.max(s,2)}%"></i></div></div>`}).join('');
   const ord=Object.keys(AREAS).sort((x,y)=>sc[x].s-sc[y].s),weak=ord.filter(a=>sc[a].s<70).slice(0,2),strong=ord.slice().reverse().filter(a=>sc[a].s>=70);
@@ -879,12 +924,17 @@ function results(){
   $('plan').innerHTML=P.map(r=>`<tr><td><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('');
   $('rev').innerHTML=Q.map((q,j)=>{const ok=ans[j]===q.k;return `<div class="rev"><span class="tag ${ok?'ok':'bad'}">${j+1}. ${AREAS[q.a]} · ${ok?'Correcta':'Incorrecta'}</span><p style="margin:.3em 0;white-space:pre-line">${esc(q.q)}</p><p class="sm" style="margin:.2em 0">${ok?'':`Marcaste ${'ABCD'[ans[j]]??'—'}. `}Respuesta: <b>${'ABCD'[q.k]}. ${esc(q.o[q.k])}</b></p><p class="sm mut" style="margin:.2em 0">${esc(q.e)}</p></div>`}).join('');
   txt=[`Diagnóstico Saber 11 – ${name} (calendario ${cal})`,`Global estimado: ${g}/500`,...Object.keys(AREAS).map(a=>`${AREAS[a]}: ${sc[a].s}/100 (${sc[a].ok}/${sc[a].n}, ${lvl(a,sc[a].s)})`),`Prioridad: ${AREAS[p1]} y ${AREAS[p2]}`];
-  const msg=txt.join('\n');
+  const enlace=location.origin+location.pathname+'?r='+ans.map(x=>x<0?'x':x).join('')+'&cal='+cal+'&n='+encodeURIComponent(name);
+  const msg=txt.join('\n')+'\n\nVer resultado completo: '+enlace;
   $('wa').href=`https://wa.me/${WA_ELEGIBLE}?text=`+encodeURIComponent('Hola, Elegible. Hice el diagnóstico Saber 11 y quiero mi plan personalizado.\n\n'+msg);
-  $('share').href='https://wa.me/?text='+encodeURIComponent(msg+'\n\nHazlo tú también: '+location.href.split('#')[0]);
+  $('share').href='https://wa.me/?text='+encodeURIComponent(msg+'\n\nHazlo tú también: '+location.origin+location.pathname);
   $('copy').onclick=()=>{navigator.clipboard.writeText(msg).then(()=>$('copied').textContent='Resultado copiado.').catch(()=>$('copied').textContent='No se pudo copiar; usa el botón de WhatsApp.')};
+  guardar(g,sc);
   show('res');
 }
+// Abrir un resultado desde el enlace de WhatsApp
+try{const p=new URLSearchParams(location.search),r=p.get('r');
+  if(r&&r.length===N&&/^[0-3x]+$/.test(r)){revision=true;ans=[...r].map(ch=>ch==='x'?-1:+ch);name=(p.get('n')||'Estudiante').slice(0,40);setCal(p.get('cal')||'A');results()}}catch(e){console.warn(e)}
 }
 </script>
 </body>
