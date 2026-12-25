@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Saber 11 · Semana 1 · Elegible</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Semana 1 del Plan Saber 11 de Elegible: práctica diaria tipo Icfes según tu diagnóstico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#11151c);--paper:light-dark(#fff,#1a2029);--ink:light-dark(#141a24,#e9ecf1);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#dcdcd5,#2c3440);--blue:light-dark(#1d3f8f,#8fb0ff);--blue2:light-dark(#e7ecf8,#1f2b45);--pen:#f2b705;--ok:light-dark(#1f7a4d,#6fd3a0);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(28px,5vw,42px)}h2{font-size:clamp(22px,3.4vw,28px)}h3{font-size:18px}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:0 0 16px}
+.mut{color:var(--mut)}.sm{font-size:14px}.hide{display:none!important}
+button{font:inherit}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:var(--paper);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--blue)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.day:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.head img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--pen)}
+.chip{display:inline-block;background:var(--pen);color:#141a24;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.day{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;color:var(--ink)}
+.day b{display:block;font-size:14px}.day span{font-size:12px;color:var(--mut)}
+.day.on{border-color:var(--blue);background:var(--blue2)}
+.day.done b::after{content:" ✓";color:var(--ok)}
+.rep{background:var(--blue2);border-radius:10px;padding:14px 16px;margin:12px 0}
+.ctx{background:var(--blue2);border-radius:10px;padding:14px 16px;margin:0 0 14px;white-space:pre-line;font-size:15.5px}
+.qt{font-size:18px;font-weight:500;margin:0 0 14px;white-space:pre-line}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:50px;padding:11px 14px;margin:0 0 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt .bb{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--blue);font-size:13px}
+.opt.ok{border-color:var(--ok)}.opt.ok .bb{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.bad{border-color:var(--bad)}.opt.bad .bb{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.opt:disabled{cursor:default}
+.exp{border-left:4px solid var(--pen);padding:8px 12px;margin:6px 0 0}
+.prog{display:flex;gap:3px;margin:0 0 12px}.prog span{flex:1;height:7px;border-radius:3px;background:var(--line)}.prog span.d{background:var(--blue)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.lock{text-align:center}
+@media (max-width:560px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section id="nolink" class="card lock hide">
+  <h2>Este enlace no es válido</h2>
+  <p>El Plan Saber 11 se entrega por WhatsApp después del pago. Si ya pagaste, escríbele a Eli y te reenviamos tu enlace.</p>
+  <a class="btn" href="https://wa.me/573001387025?text=Hola%20Eli%2C%20necesito%20mi%20enlace%20de%20la%20Semana%201" target="_blank" rel="noopener">Escribir a Eli</a>
+  <p class="sm mut" style="margin-top:18px">¿Aún no tienes tu diagnóstico? <a href="./">Hazlo gratis aquí</a>.</p>
+</section>
+
+<section id="app" class="hide">
+  <div class="head">
+    <img src="eli.webp" alt="Eli, la tutora con IA de Elegible" width="56" height="56">
+    <div>
+      <span class="chip">Plan Saber 11 · Semana 1</span>
+      <h1 id="hola">Hola</h1>
+    </div>
+  </div>
+  <div class="card">
+    <p id="intro" style="margin:0"></p>
+    <p class="sm mut" style="margin:.6em 0 0">Unos 45 minutos al día. Cada pregunta te muestra la explicación apenas respondes. Tu avance se guarda en este celular o computador. El próximo lunes te llega la Semana 2 por WhatsApp.</p>
+  </div>
+  <nav class="days" id="days" aria-label="Días de la semana"></nav>
+  <div class="card" id="dia"></div>
+</section>
+</main>
+
+<script src="semana1-banco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AREAS={lc:'Lectura crítica',ma:'Matemáticas',sc:'Sociales y ciudadanas',cn:'Ciencias naturales',in:'Inglés'};
+const WA='573001387025';
+// Código del enlace: comprobación simple para que el plan solo se abra con el enlace entregado
+function codigo(n,p){let h=2166136261;for(const ch of 'elegible-s11|'+n.trim().toLowerCase()+'|'+p){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).slice(0,6)}
+
+const qs=new URLSearchParams(location.search);
+const NOMBRE=(qs.get('n')||'').slice(0,40),P=(qs.get('p')||'').split(',').filter(a=>AREAS[a]).slice(0,2),C=qs.get('c')||'';
+const valido=NOMBRE&&P.length===2&&P[0]!==P[1]&&C===codigo(NOMBRE,P.join(','));
+
+// Embudo: abrir el plan y terminar cada día
+const SB_URL='https://wveuoziiscxvokplnvjk.supabase.co',SB_KEY='sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf';
+const SES=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now());
+function ev(tipo,extra){try{fetch(SB_URL+'/rest/v1/eventos',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({sesion:SES,tipo,src:('plan-'+C).slice(0,20),cargo:'saber11'},extra||{}))}).catch(()=>{})}catch(e){}}
+
+if(!valido){$('nolink').classList.remove('hide')}else{
+const [p1,p2]=P,otras=Object.keys(AREAS).filter(a=>!P.includes(a)).slice(0,3);
+// Las opciones se barajan con una semilla fija por pregunta: el orden no cambia al recargar
+function mezcla(q){let h=0;for(const ch of q.q)h=(Math.imul(h,31)+ch.codePointAt(0))>>>0;const ord=[0,1,2,3];for(let i=3;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=h%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}return Object.assign({},q,{o:ord.map(i=>q.o[i]),k:ord.indexOf(q.k)})}
+const tag=(a,arr)=>arr.map(q=>Object.assign({a},mezcla(q)));
+const mix=[];for(let r=0;r<5;r++)otras.forEach(a=>mix.push(Object.assign({a},mezcla(BANCO[a][r]))));
+const DIAS=[
+ {d:'Lun',t:AREAS[p1],h:`Bases de ${AREAS[p1].toLowerCase()}`,obj:'6 preguntas para afianzar lo básico.',rep:REPASO[p1][0],q:tag(p1,BANCO[p1].slice(0,6))},
+ {d:'Mar',t:AREAS[p2],h:`Bases de ${AREAS[p2].toLowerCase()}`,obj:'6 preguntas para afianzar lo básico.',rep:REPASO[p2][0],q:tag(p2,BANCO[p2].slice(0,6))},
+ {d:'Mié',t:'Lectura crítica',h:'Lectura crítica',obj:'Dos textos con preguntas. La lectura te sirve en todas las áreas.',rep:'Lee el texto completo una vez sin detenerte. Luego lee cada pregunta y vuelve al texto a buscar la respuesta: no respondas de memoria.',q:tag('lc',LCW)},
+ {d:'Jue',t:AREAS[p1],h:`${AREAS[p1]} con tiempo`,obj:'8 preguntas, unos 2 minutos por pregunta.',rep:REPASO[p1][1],q:tag(p1,BANCO[p1].slice(6,14))},
+ {d:'Vie',t:AREAS[p2],h:`${AREAS[p2]} con tiempo`,obj:'8 preguntas, unos 2 minutos por pregunta.',rep:REPASO[p2][1],q:tag(p2,BANCO[p2].slice(6,14))},
+ {d:'Sáb',t:'Mini simulacro',h:'Mini simulacro',obj:`15 preguntas de ${(l=>l.slice(0,-1).join(', ')+' e '+l[l.length-1])(otras.map(a=>AREAS[a].toLowerCase())).replace(/ e (?![iI])/,' y ')}, para no descuidar las demás áreas. Hazlo de corrido, sin mirar las explicaciones hasta el final.`,rep:'Simula el examen: sin celular, sin calculadora y con cronómetro de 30 minutos.',q:mix,sim:true},
+ {d:'Dom',t:'Revisión',obj:'Revisa tus errores de la semana y envíale tu resultado a Eli.',sum:true}
+];
+const KEY='s11-sem1-'+C;
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur=Math.max(0,Math.min(6,(new Date().getDay()+6)%7)),qi=0;
+// si el día de hoy ya pasó en el plan, abre el primer día sin terminar
+const prim=DIAS.findIndex((d,j)=>!d.sum&&!(st[j]&&st[j].fin));if(prim>=0&&prim<cur)cur=prim;
+
+$('hola').textContent='Hola, '+NOMBRE;
+$('intro').innerHTML=`Esta semana te enfocas en <b>${esc(AREAS[p1])}</b> y <b>${esc(AREAS[p2])}</b>, las dos áreas que más te bajaron el puntaje en el diagnóstico. El miércoles practicas lectura crítica y el sábado haces un mini simulacro con las demás áreas.`;
+
+function drawDays(){$('days').innerHTML=DIAS.map((d,j)=>`<button class="day${j===cur?' on':''}${st[j]&&st[j].fin?' done':''}" data-j="${j}" aria-current="${j===cur}"><b>${d.d}</b><span>${esc(d.t)}</span></button>`).join('')}
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;cur=+b.dataset.j;qi=0;draw();window.scrollTo({top:$('days').offsetTop-8,behavior:'smooth'})});
+
+function draw(){drawDays();const D=DIAS[cur],s=st[cur]||(st[cur]={r:[]});
+  if(D.sum)return resumen();
+  if(s.fin&&qi===0)return fin(true);
+  const q=D.q[qi],r=s.r[qi],resp=r!==undefined&&r!==null,ver=resp&&!D.sim;
+  $('dia').innerHTML=`<p class="sm mut" style="margin:0">${esc(D.d)} · ${esc(D.t)}</p><h2>${esc(D.h)}</h2>`+(qi===0?`<p>${esc(D.obj)}</p>`:'')+
+   (qi===0?`<div class="rep"><b>Repaso de hoy</b><br>${esc(D.rep)}</div>`:'')+
+   `<div class="prog">${D.q.map((_,j)=>`<span class="${s.r[j]!=null?'d':''}"></span>`).join('')}</div>
+   <p class="sm mut">Pregunta ${qi+1} de ${D.q.length}${D.sim?' · '+esc(AREAS[q.a]):''}</p>
+   ${q.c?`<div class="ctx">${esc(q.c)}</div>`:''}<p class="qt">${esc(q.q)}</p>
+   <div id="opts">${q.o.map((o,j)=>{let c='';if(ver){if(j===q.k)c=' ok';else if(j===r)c=' bad'}else if(resp&&j===r)c=' ok';return `<button class="opt${c}" data-j="${j}"${ver?' disabled':''}><span class="bb">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+   ${ver?`<p class="exp"><b>${r===q.k?'¡Bien!':'Respuesta: '+'ABCD'[q.k]+'.'}</b> ${esc(q.e)}</p>`:''}
+   <div class="nav"><button class="btn ghost" id="ant"${qi===0?' disabled':''}>Anterior</button><button class="btn" id="sig"${resp?'':' disabled'}>${qi===D.q.length-1?'Terminar el día':'Siguiente'}</button></div>`;
+  $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;s.r[qi]=+b.dataset.j;save();draw()};
+  $('ant').onclick=()=>{if(qi>0){qi--;draw()}};
+  $('sig').onclick=()=>{if(qi<D.q.length-1){qi++;draw()}else{s.fin=true;s.ok=D.q.filter((q,j)=>s.r[j]===q.k).length;save();ev('s11_plan_dia',{pregunta:cur+1,puntaje:s.ok});fin(false)}};
+}
+function fin(volver){const D=DIAS[cur],s=st[cur],n=D.q.length;drawDays();
+  const err=D.q.map((q,j)=>[q,j]).filter(([q,j])=>s.r[j]!==q.k);
+  $('dia').innerHTML=`<p class="sm mut" style="margin:0">${esc(D.d)} · ${esc(D.t)}</p><h2>${s.ok} de ${n} correctas</h2>
+  <p>${s.ok/n>=.8?'Muy bien. Mañana sigue con el siguiente día.':s.ok/n>=.5?'Vas bien. Repasa las explicaciones de las que fallaste: ahí está tu puntaje.':'Hoy fue difícil, y para eso es esta semana. Lee con calma cada explicación y anota el tema en tu cuaderno de errores.'}</p>
+  ${err.length?`<h3>Para tu cuaderno de errores</h3>`+err.map(([q,j])=>`<div class="card" style="padding:14px"><p class="sm mut" style="margin:0">Pregunta ${j+1}${D.sim?' · '+esc(AREAS[q.a]):''}</p><p style="margin:.3em 0;white-space:pre-line">${esc(q.q)}</p><p class="sm" style="margin:.2em 0">Respuesta: <b>${'ABCD'[q.k]}. ${esc(q.o[q.k])}</b></p><p class="sm mut" style="margin:.2em 0">${esc(q.e)}</p></div>`).join(''):''}
+  <div class="nav"><button class="btn ghost" id="rep">Repetir el día</button>${cur<6?'<button class="btn" id="sigd">Ir al siguiente día</button>':''}</div>`;
+  $('rep').onclick=()=>{st[cur]={r:[]};save();qi=0;draw()};
+  if($('sigd'))$('sigd').onclick=()=>{cur++;qi=0;draw();window.scrollTo({top:$('days').offsetTop-8,behavior:'smooth'})};
+}
+function resumen(){
+  const filas=DIAS.slice(0,6).map((D,j)=>{const s=st[j];return [D.d,D.t,s&&s.fin?`${s.ok}/${D.q.length}`:'Pendiente']});
+  const hechos=DIAS.slice(0,6).filter((_,j)=>st[j]&&st[j].fin).length;
+  const msg=`Hola Eli, terminé la Semana 1 del Plan Saber 11.\nNombre: ${NOMBRE}\n`+filas.map(f=>`${f[0]} (${f[1]}): ${f[2]}`).join('\n')+`\nCódigo: ${C}`;
+  $('dia').innerHTML=`<p class="sm mut" style="margin:0">Dom · Revisión</p><h2>Tu semana: ${hechos} de 6 días</h2>
+  <p>Hoy no hay preguntas nuevas. Abre cada día terminado y vuelve a leer las explicaciones de lo que fallaste. Después envíale tu resultado a Eli: con eso ajustamos tu Semana 2.</p>
+  <table><thead><tr><th>Día</th><th>Tema</th><th>Resultado</th></tr></thead><tbody>${filas.map(f=>`<tr><td>${f[0]}</td><td>${esc(f[1])}</td><td>${f[2]}</td></tr>`).join('')}</tbody></table>
+  <div class="nav"><a class="btn" id="wa" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar mi semana a Eli</a></div>`;
+  $('wa').onclick=()=>ev('s11_plan_envio',{puntaje:hechos});
+}
+$('app').classList.remove('hide');ev('s11_plan_abre');draw();
+}
+</script>
+</body>
+</html>

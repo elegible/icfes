@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generar enlace · Semana 1 Saber 11</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#11151c);--paper:light-dark(#fff,#1a2029);--ink:light-dark(#141a24,#e9ecf1);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#dcdcd5,#2c3440);--blue:light-dark(#1d3f8f,#8fb0ff);--pen:#f2b705;--ok:light-dark(#1f7a4d,#6fd3a0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+label{display:grid;gap:6px;font-weight:600;margin:0 0 12px}
+textarea,input,select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:var(--paper);font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.45 system-ui,sans-serif}
+.mut{color:var(--mut)}.sm{font-size:14px}.okm{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Semana 1 · Saber 11</h1>
+<p class="mut">Pegue el resultado que el estudiante envió por WhatsApp. Se llenan solos el nombre y las dos áreas prioritarias. Revise y copie el mensaje para el cliente.</p>
+<div class="card">
+  <label>Resultado del diagnóstico (opcional)<textarea id="txt" placeholder="Diagnóstico Saber 11 – Laura (calendario A)&#10;Global estimado: 303/500&#10;…&#10;Prioridad: Matemáticas y Ciencias naturales"></textarea></label>
+  <label>Nombre del estudiante<input id="n" maxlength="40"></label>
+  <div class="row">
+    <label>Prioridad 1<select id="p1"></select></label>
+    <label>Prioridad 2<select id="p2"></select></label>
+  </div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">Mensaje para enviar</h3>
+  <pre id="msg">Complete el nombre y dos áreas distintas.</pre>
+  <button class="btn" id="cp">Copiar mensaje</button> <a class="btn ghost" id="ab" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Abrir el plan</a>
+  <p class="sm" id="st"></p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const AREAS={lc:'Lectura crítica',ma:'Matemáticas',sc:'Sociales y ciudadanas',cn:'Ciencias naturales',in:'Inglés'};
+function codigo(n,p){let h=2166136261;for(const ch of 'elegible-s11|'+n.trim().toLowerCase()+'|'+p){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).slice(0,6)}
+const opts=Object.keys(AREAS).map(a=>`<option value="${a}">${AREAS[a]}</option>`).join('');
+$('p1').innerHTML=opts;$('p2').innerHTML=opts;$('p1').value='ma';$('p2').value='cn';
+const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'semana1.html';
+function areaDe(s){s=s.toLowerCase();return Object.keys(AREAS).find(a=>s.includes(AREAS[a].toLowerCase().split(' ')[0]))}
+$('txt').addEventListener('input',()=>{const t=$('txt').value;
+  const mn=t.match(/Saber 11\s*[–-]\s*(.+?)\s*\(calendario/i);if(mn)$('n').value=mn[1].trim().slice(0,40);
+  const mp=t.match(/prioridad:\s*([^\n]+)/i);if(mp){const [a,b]=mp[1].split(/\s+y\s+/);const x=a&&areaDe(a),y=b&&areaDe(b);if(x)$('p1').value=x;if(y)$('p2').value=y}
+  gen()});
+['n','p1','p2'].forEach(id=>$(id).addEventListener('input',gen));
+let texto='';
+function gen(){const n=$('n').value.trim(),a=$('p1').value,b=$('p2').value;
+  if(!n||a===b){$('msg').textContent='Complete el nombre y dos áreas distintas.';texto='';$('ab').removeAttribute('href');return}
+  const p=a+','+b,url=base+'?n='+encodeURIComponent(n)+'&p='+p+'&c='+codigo(n,p);
+  texto=`¡Hola, ${n}! 🎉 Soy Eli, de Elegible. Tu pago quedó confirmado y ya tienes tu Plan Saber 11.\n\nAquí está tu *Semana 1*, armada con tu diagnóstico (prioridad: ${AREAS[a]} y ${AREAS[b]}):\n${url}\n\nSon unos 45 minutos al día, de lunes a sábado. El domingo me envías tu resultado desde el mismo enlace y cada lunes te llega la semana siguiente, hasta tu examen.\n\nGuarda este enlace: es personal. ¡Vamos con toda! 💪`;
+  $('msg').textContent=texto;$('ab').href=url}
+$('cp').onclick=()=>{if(!texto)return;navigator.clipboard.writeText(texto).then(()=>{$('st').textContent='Mensaje copiado. Péguelo en el chat del cliente.';$('st').className='sm okm'}).catch(()=>{$('st').textContent='No se pudo copiar: seleccione el texto y cópielo a mano.'})};
+gen();
+</script>
+</body>
+</html>
