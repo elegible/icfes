@@ -54,6 +54,10 @@ button,input{font:inherit}
 .cta p{margin:0 0 10px}
 .count{display:inline-block;background:var(--pen);color:#141a24;font-weight:700;border-radius:8px;padding:2px 10px}
 @media(max-width:600px){.intro .top{grid-template-columns:1fr}}
+.vid{position:relative;margin:0;justify-self:center;width:100%;max-width:300px}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:#122642;object-fit:cover}
+.snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:var(--pen);color:#141a24;font-weight:700;cursor:pointer;white-space:nowrap}
+@media(max-width:600px){.vid{max-width:230px}}
 .eli{display:flex;gap:12px;align-items:center;background:var(--blue2);border-radius:12px;padding:10px 12px;margin:10px 0}
 .eli img{border-radius:50%;object-fit:cover;flex:none}
 .eli p{margin:0}
@@ -67,7 +71,10 @@ button,input{font:inherit}
       <div class="eli"><img src="eli.webp" alt="Eli, la tutora con IA de Elegible" width="56" height="56"><p><b>Hola, soy Eli</b>, la tutora con IA de Elegible. Responde con calma: al final te explico tu resultado y te muestro cómo subir tu puntaje.</p></div>
       <p class="sm">Examen calendario <span id="calL">A</span>: <b id="exd">domingo 22 de agosto de 2027</b> · faltan <span class="count" id="dias">—</span></p>
     </div>
-    <div class="sheet" id="sheet" aria-hidden="true"></div>
+    <figure class="vid">
+      <video id="eliv" src="eli-s11.mp4" poster="eli-s11.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Video de Eli explicando el diagnóstico Saber 11, con subtítulos"></video>
+      <button class="snd" id="snd" type="button">🔊 Escuchar a Eli</button>
+    </figure>
   </div>
   <div class="areas">
     <div><b>Lectura crítica</b>Comprender, interpretar y evaluar textos</div>
@@ -846,7 +853,10 @@ function setCal(c){cal=CAL[c]?c:'A';$('calL').textContent=cal;$('exd').textConte
   document.querySelectorAll('input[name=cal]').forEach(r=>r.checked=r.value===cal)}
 document.querySelectorAll('input[name=cal]').forEach(r=>r.addEventListener('change',()=>setCal(r.value)));
 setCal('A');
-$('sheet').innerHTML=Array.from({length:20},(_,r)=>'<div>'+[0,1,2,3].map(c=>`<i class="${(r*7+3)%4===c&&r<13?'f':''}"></i>`).join('')+'</div>').join('');
+// Video de Eli: arranca en silencio con subtítulos; el botón activa el sonido desde el inicio
+(()=>{const v=$('eliv'),b=$('snd');if(!v||!b)return;let ev=false;
+  b.addEventListener('click',()=>{if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;v.play().catch(()=>{});b.textContent='🔇 Silenciar';if(!ev){ev=true;s11ev('s11_video')}}else{v.muted=true;b.textContent='🔊 Escuchar a Eli'}});
+  v.addEventListener('ended',()=>{v.muted=true;v.loop=true;v.play().catch(()=>{});b.textContent='🔊 Escuchar a Eli'})})();
 
 function checkResume(){const st=load();const ok=st&&st.ans&&st.ans.length===N&&st.ans.some(x=>x>=0);
   $('resume').classList.toggle('hide',!ok);if(ok){if(st.name)$('nombre').value=st.name;if(st.cal)setCal(st.cal)}}
